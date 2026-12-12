@@ -46,18 +46,20 @@ After installing, start a new game with the **Celts** to see the changes.
 | Stone / Fortified Wall | Muralla de Lugo: flat-topped wall of layered grey-brown slate with a round *cubo* on every segment. The corner and end towers have grass on top with a rubia gallega cow grazing; on fortified walls the cow wears a black *boina* | `30021` / `30022.slp` |
 | Gates (all directions, open and closed, stone and fortified) | Lugo gate: a piece of the same slate wall with a round arch of slate voussoirs, wooden doors when closed and the open vault when open, between two slate *cubos* identical to the wall towers. No flags | `30131`–`30158.slp` |
 | Barracks (all ages) | Guardia Civil: "GUARDIA CIVIL" plaque, seized bales and a pile of white powder at the entrance | `30031` / `30032` / `30033.slp` |
-| Dock (all ages) | Piles of nasas (octopus pots: black mesh, yellow floats) and loose octopuses on the boards | `30051` / `30052` / `30053.slp` |
-| Castle | Sede del PP de Galicia: big "PP DE GALICIA" plaque, "SEDE" plaque and a white/blue flag | `30071.slp` |
+| Dock (all ages) | Galician fishing port: big stacks of nasas (black mesh octopus traps with yellow and orange floats), blue crates full of sardines, octopuses hanging to dry on a line, and the Galician flag (white with the blue band) | `30051` / `30052` / `30053.slp` |
+| Castle | The normal castle with a party office at street level built into its front wall, like a shop in any Galician town: blue fascia saying POPULARES, white aluminium shop front, glass double door and campaign posters in the windows | `30071.slp` |
 | Town Center | Vigo's Christmas lights, after researching *Vigo en Navidad* (see below) | `30081`–`30115.slp` |
 
 ### Units
 
 | Celt unit | Change | Sprite |
 |---|---|---|
-| King → **Feijoo** | Renamed *Feijoo*. Slim man in a dark suit, white shirt, tie in player colour, grey hair and glasses, 1.5x bigger (all animations) | `30061`–`30064.slp` |
+| King → **Feijoo** | Brand-new figure (not the king redrawn): a man in a dark suit, white shirt and player-colour tie, grey hair, glasses and a big nose. Own standing, walking, dying and corpse animations in every direction | `30061`–`30064.slp` |
 | Fishing Ship → **Percebeiros** | Motor boat without sail, two percebeiros in wetsuits and orange vests with their scrapers, cargo full of percebes, player-colour flag | `30041.slp` |
-| Fire Ship → **Narcolancha** | Dark speedboat with a white stripe, no sails, and a mountain of white taped bales on deck | `30121.slp` |
-| Fast Fire Ship → **Narcolancha rápida** | Same, from the fast fire ship hull | `30122.slp` |
+| Fire Ship → **Planeadora** | Black semi-rigid speedboat (inflatable tubes with a player-colour stripe), deck crammed with white taped bales piled into a mountain, blue fuel drums at the bow, a pilot in a hoodie at the console and three big outboard engines | `30121.slp` |
+| Fast Fire Ship → **Planeadora de Arousa** | Longer and wider, an even bigger mountain of bales and four outboard engines | `30122.slp` |
+| Woad Raider → **Hurzos** | Unique unit. A huge shirtless bruiser in player-colour shorts with a gold chain and a HURZOS tattoo on his right arm; fights with his fists. Very slow (speed 0.55, slower than a villager) but very strong: 170 HP / 26 attack, 10 against buildings. Speaks with his own two voice lines when clicked or ordered | `30161`–`30165.slp`, `sounds\30006`–`30007.wav` |
+| Elite Woad Raider → **Hurzos de élite** | The evolution: bigger belly, thicker arms and a big ginger cat sitting on his left shoulder. 280 HP / 42 attack, 18 against buildings, same slow speed and voices | `30171`–`30174.slp` |
 | Villagers (men and women) | Say "pues yo estaba cagando" on about 1 in 5 clicks; the normal Celt voices play the rest of the time | `sounds\30001.wav` |
 | Gates | Custom opening sound (Celt gates only; other civs keep the normal one) | `sounds\30002.wav` |
 | Burning buildings and ships | Custom fire sounds (Celt fires only; other civs keep the normal fire) | `sounds\30003`–`30005.wav` |

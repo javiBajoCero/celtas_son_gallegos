@@ -22,18 +22,19 @@ def read_unit(r):
     n=r.u('b'); u['damage_graphics']=[]
     for _ in range(n):
         off=r.p; g=r.u('hbbb'); u['damage_graphics'].append((off,)+g)
-    u['selection_sound']=r.u('h'); u['dying_sound']=r.u('h'); r.u('b'); r.u('b')
+    u['selection_sound_off']=r.p; u['selection_sound']=r.u('h'); u['dying_sound']=r.u('h'); r.u('b'); r.u('b')
     u['name']=r.b(nl).split(b'\0')[0].decode('latin-1')
     u['copy_off']=r.p; u['copy_id']=r.u('h'); u['base_id']=r.u('h')
     t=u['type']
-    if t==20 or t>=25: u['speed']=r.u('f')
+    if t==20 or t>=25: u['speed_off']=r.p; u['speed']=r.u('f')
     if t>=30:
         u['walking_off']=r.p; u['walking']=r.u('2h'); r.u('f'); r.u('b'); r.u('h'); r.u('b'); r.u('f'); r.u('b'); r.u('5f')
     if t>=40:
         r.u('h'); r.u('f'); u['work_rate_off']=r.p; u['work_rate']=r.u('f'); r.u('2h'); r.u('b')
-        u['attack_sound_off']=r.p; u['attack_sound']=r.u('h'); u['move_sound']=r.u('h'); r.u('b')
+        u['attack_sound_off']=r.p; u['attack_sound']=r.u('h'); u['move_sound_off']=r.p; u['move_sound']=r.u('h'); r.u('b')
     if t>=50:
-        r.u('h'); n=r.u('H'); r.u(f'{2*n}h') if n else None; n=r.u('H'); r.u(f'{2*n}h') if n else None
+        r.u('h'); n=r.u('H'); u['attacks_off']=r.p; u['attacks']=[r.u('2h') for _ in range(n)]
+        n=r.u('H'); u['armours_off']=r.p; u['armours']=[r.u('2h') for _ in range(n)]
         r.u('h'); r.u('3f'); r.u('h'); r.u('h'); r.u('b'); r.u('h'); r.u('3f'); r.u('b'); r.u('2f')
         u['attack_off']=r.p; u['attack_graphic']=r.u('h'); r.u('h'); r.u('h'); r.u('2f')
     if t==60:

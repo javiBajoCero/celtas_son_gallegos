@@ -79,7 +79,9 @@ def add_celt_sounds(raw, specs, log=print):
         civ = next(c for c in L['civs'] if c['name'] == sp.get('civ_name', 'Celts'))
         hit = 0
         if sp['field'] != 'damage_graphics':        # graphics were already repointed by celt_patch
+            only = set(sp.get('units', [])) or None
             for uid, u in civ['units'].items():
+                if only and uid not in only: continue
                 if u.get(sp['field']) == sp['from_sound'] and (sp['field'] + '_off') in u:
                     struct.pack_into('<h', buf, u[sp['field'] + '_off'], new_id); hit += 1
         _, delay, cache = recs[sp['from_sound']]

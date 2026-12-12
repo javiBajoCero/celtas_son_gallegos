@@ -115,7 +115,7 @@
       }
     },
     "82": {
-      "name": "Castle -> sede del PP de Galicia (plaques + white/blue flag)",
+      "name": "Castle -> normal castle with a street-level party office (POPULARES shop front) in its front wall",
       "copied_from": 305,
       "slp": 30071
     },
@@ -553,6 +553,43 @@
       },
       "name_id": 9024,
       "create_id": 9025
+    },
+    "232": {
+      "name": "Woad Raider -> Hurzos: huge shirtless bruiser, player-colour shorts, gold chain, HURZOS tattoo on the right arm, punches. Very slow, very strong",
+      "copied_from": 1598,
+      "slp": 30161,
+      "walking_slp": 30162,
+      "attack_slp": 30163,
+      "dying_slp": 30164,
+      "name_id": 9028,
+      "create_id": 9029,
+      "hp": 170,
+      "speed": 0.55,
+      "attack": {
+        "4": 26,
+        "21": 10
+      }
+    },
+    "534": {
+      "name": "Elite Woad Raider -> Elite Hurzos: bigger belly, even stronger, big ginger cat on his left shoulder",
+      "copied_from": 1598,
+      "slp": 30171,
+      "walking_slp": 30172,
+      "attack_slp": 30173,
+      "dying_slp": 30174,
+      "name_id": 9030,
+      "create_id": 9031,
+      "hp": 280,
+      "speed": 0.55,
+      "attack": {
+        "4": 42,
+        "21": 18
+      }
+    },
+    "233": {
+      "name": "Woad Raider corpse -> Hurzos lying",
+      "copied_from": 1599,
+      "slp": 30165
     }
   },
   "_units": "'units' work like 'buildings'; walking_slp also replaces the moving graphic; name_id/create_id point to texts in celt_strings.json.",
@@ -616,6 +653,50 @@
           "file": "fuego2.wav",
           "resource_id": 30005,
           "chance": 34
+        }
+      ]
+    },
+    {
+      "_note": "Hurzos voice when clicked",
+      "from_sound": 420,
+      "field": "selection_sound",
+      "units": [
+        232,
+        534
+      ],
+      "civ_name": "Celts",
+      "items": [
+        {
+          "file": "hurzos1.wav",
+          "resource_id": 30006,
+          "chance": 50
+        },
+        {
+          "file": "hurzos2.wav",
+          "resource_id": 30007,
+          "chance": 50
+        }
+      ]
+    },
+    {
+      "_note": "Hurzos voice when given an order",
+      "from_sound": 421,
+      "field": "move_sound",
+      "units": [
+        232,
+        534
+      ],
+      "civ_name": "Celts",
+      "items": [
+        {
+          "file": "hurzos1.wav",
+          "resource_id": 30006,
+          "chance": 50
+        },
+        {
+          "file": "hurzos2.wav",
+          "resource_id": 30007,
+          "chance": 50
         }
       ]
     }

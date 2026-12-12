@@ -189,6 +189,21 @@ def patch(raw, changes, log, sound_specs=()):
             nid = composite(gid, spec)
             struct.pack_into('<h', buf, off, nid)
             log(f'   Celt unit {uid} {u["name"]}: {slot} graphic {gid} -> {nid} (rebuilt pieces)')
+        if 'attack_slp' in o and u.get('attack_off') and u.get('attack_graphic', -1) in gr:
+            ag = u['attack_graphic']
+            struct.pack_into('<h', buf, u['attack_off'], clone(uid, ag, int(o['attack_slp'])))
+            log(f'   Celt unit {uid} {u["name"]}: attack graphic {ag} -> {clones[(ag, int(o["attack_slp"]))]}')
+        if 'hp' in o:
+            struct.pack_into('<h', buf, u['_start'] + 20, int(o['hp']))
+            log(f'   Celt unit {uid}: hit points {u["hp"]} -> {o["hp"]}')
+        if 'speed' in o and 'speed_off' in u:
+            struct.pack_into('<f', buf, u['speed_off'], float(o['speed']))
+            log(f'   Celt unit {uid}: speed {u["speed"]:.2f} -> {o["speed"]}')
+        if 'attack' in o and 'attacks_off' in u:
+            for i, (cls, amt) in enumerate(u['attacks']):
+                if str(cls) in o['attack']:
+                    struct.pack_into('<hh', buf, u['attacks_off'] + 4 * i, cls, int(o['attack'][str(cls)]))
+            log(f'   Celt unit {uid}: attack {u["attacks"]} -> {o["attack"]}')
         if 'name_id' in o:      # language string ids (see celt_strings.json)
             struct.pack_into('<H', buf, u['_start'] + 5, int(o['name_id']))
             log(f'   Celt unit {uid}: name string {u["lang_name"]} -> {o["name_id"]}')
@@ -268,7 +283,7 @@ def patch(raw, changes, log, sound_specs=()):
 
 def main():
     cfg = json.load(open(CONFIG, encoding='utf-8'))
-    keys = ('slp', 'frames', 'sequence', 'walking_slp', 'dying_slp', 'name_id', 'create_id', 'delta_slp', 'composite')
+    keys = ('slp', 'frames', 'sequence', 'walking_slp', 'dying_slp', 'attack_slp', 'hp', 'speed', 'attack', 'name_id', 'create_id', 'delta_slp', 'composite')
     changes = {int(k): {kk: vv for kk, vv in v.items() if kk in keys}
                for k, v in list(cfg['buildings'].items()) + list(cfg.get('units', {}).items())}
     for o in changes.values():          # "@name" = a shared spec defined at the top level of the json
