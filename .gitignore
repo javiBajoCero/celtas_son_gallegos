@@ -1,0 +1,6 @@
+# local backups of the original game files (made by install_mod.bat)
+backup_original/
+backup_restored_*/
+# your local game path
+tools/game_path.txt
+__pycache__/
