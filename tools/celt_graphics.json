@@ -1,0 +1,219 @@
+{
+  "_help": "Celt buildings that get their own sprite. Key = unit id, slp = new sprite number in resources/_common/drs/graphics. Run tools/celt_patch.py after editing.",
+  "buildings": {
+    "84": {
+      "name": "Market (Feudal)",
+      "copied_from": 2278,
+      "slp": 30001
+    },
+    "116": {
+      "name": "Market (Castle)",
+      "copied_from": 820,
+      "slp": 30002
+    },
+    "137": {
+      "name": "Market (Imperial)",
+      "copied_from": 3797,
+      "slp": 30003
+    },
+    "70": {
+      "name": "House (Dark Age)",
+      "copied_from": 2223,
+      "slp": 30011
+    },
+    "463": {
+      "name": "House (Feudal)",
+      "copied_from": 2235,
+      "slp": 30012
+    },
+    "464": {
+      "name": "House (Castle)",
+      "copied_from": 2247,
+      "slp": 30013
+    },
+    "465": {
+      "name": "House (Imperial)",
+      "copied_from": 2247,
+      "slp": 30013
+    },
+    "117": {
+      "name": "Stone Wall (Lugo walls, some with a cow)",
+      "copied_from": 2101,
+      "slp": 30021,
+      "frames": 2,
+      "sequence": 6
+    },
+    "155": {
+      "name": "Fortified Wall (Lugo walls, some with a cow)",
+      "copied_from": 2113,
+      "slp": 30022,
+      "frames": 2,
+      "sequence": 6
+    },
+    "12": {
+      "name": "Barracks (Dark Age) - Guardia Civil",
+      "copied_from": 2683,
+      "slp": 30031
+    },
+    "498": {
+      "name": "Barracks (Feudal) - Guardia Civil",
+      "copied_from": 133,
+      "slp": 30032
+    },
+    "132": {
+      "name": "Barracks (Castle) - Guardia Civil",
+      "copied_from": 145,
+      "slp": 30033
+    },
+    "20": {
+      "name": "Barracks (Imperial) - Guardia Civil",
+      "copied_from": 145,
+      "slp": 30033
+    },
+    "45": {
+      "name": "Dock (Dark Age) - nasas + pulpos",
+      "copied_from": 376,
+      "delta_slp": {
+        "376": 30051
+      }
+    },
+    "133": {
+      "name": "Dock (Feudal) - nasas + pulpos",
+      "copied_from": 388,
+      "delta_slp": {
+        "388": 30052
+      }
+    },
+    "47": {
+      "name": "Dock (Castle) - nasas + pulpos",
+      "copied_from": 400,
+      "delta_slp": {
+        "400": 30053
+      }
+    },
+    "51": {
+      "name": "Dock (Imperial) - nasas + pulpos",
+      "copied_from": 400,
+      "delta_slp": {
+        "400": 30053
+      }
+    },
+    "82": {
+      "name": "Castle -> sede del PP de Galicia (plaques + white/blue flag)",
+      "copied_from": 305,
+      "slp": 30071
+    },
+    "618": {
+      "name": "Town Center Dark - piece A (centre + Vigo tree)",
+      "copied_from": 891,
+      "slp": 30081
+    },
+    "619": {
+      "name": "Town Center Dark - piece B",
+      "copied_from": 3595,
+      "slp": 30082,
+      "delta_slp": {
+        "4611": 30083
+      }
+    },
+    "620": {
+      "name": "Town Center Dark - piece C (roof wings)",
+      "copied_from": 3594,
+      "slp": 30084,
+      "delta_slp": {
+        "4610": 30085
+      }
+    },
+    "614": {
+      "name": "Town Center Feudal - piece A (centre + Vigo tree)",
+      "copied_from": 903,
+      "slp": 30091
+    },
+    "615": {
+      "name": "Town Center Feudal - piece B",
+      "copied_from": 3604,
+      "slp": 30092,
+      "delta_slp": {
+        "4620": 30093
+      }
+    },
+    "616": {
+      "name": "Town Center Feudal - piece C (roof wings)",
+      "copied_from": 3600,
+      "slp": 30094,
+      "delta_slp": {
+        "4616": 30095
+      }
+    },
+    "481": {
+      "name": "Town Center Castle - piece A (centre + Vigo tree)",
+      "copied_from": 915,
+      "slp": 30101
+    },
+    "482": {
+      "name": "Town Center Castle - piece B",
+      "copied_from": 3616,
+      "slp": 30102,
+      "delta_slp": {
+        "4632": 30103
+      }
+    },
+    "483": {
+      "name": "Town Center Castle - piece C (roof wings)",
+      "copied_from": 3612,
+      "slp": 30104,
+      "delta_slp": {
+        "4628": 30105
+      }
+    },
+    "611": {
+      "name": "Town Center Imperial - piece A (centre + Vigo tree)",
+      "copied_from": 927,
+      "slp": 30111
+    },
+    "612": {
+      "name": "Town Center Imperial - piece B",
+      "copied_from": 3472,
+      "slp": 30112,
+      "delta_slp": {
+        "4644": 30113
+      }
+    },
+    "613": {
+      "name": "Town Center Imperial - piece C (roof wings)",
+      "copied_from": 3468,
+      "slp": 30114,
+      "delta_slp": {
+        "4640": 30115
+      }
+    }
+  },
+  "_wonder": "The Celt Wonder sprite 3538.slp is used only by the Celts, so it is edited directly (no patch needed).",
+  "_walls": "Walls: frames=2 per direction (plain, with cow); sequence=6 = directional + random variant, like houses.",
+  "units": {
+    "13": {
+      "name": "Fishing Ship -> Percebeiro (motor boat, wetsuit crew, percebes)",
+      "copied_from": 444,
+      "slp": 30041,
+      "walking_slp": 30041,
+      "name_id": 42042,
+      "create_id": 42043
+    },
+    "434": {
+      "name": "King -> Feijoo: suit, glasses, grey hair, player-colour tie, 1.5x bigger",
+      "copied_from": 1767,
+      "slp": 30061,
+      "walking_slp": 30062,
+      "dying_slp": 30063,
+      "name_id": 42044
+    },
+    "435": {
+      "name": "King corpse (1.5x bigger)",
+      "copied_from": 1768,
+      "slp": 30064
+    }
+  },
+  "_units": "'units' work like 'buildings'; walking_slp also replaces the moving graphic; name_id/create_id point to texts in celt_strings.json.",
+  "_docks": "Docks are made of pieces (shadow, building, animated water). delta_slp swaps only the building piece.",
+  "_town_center": "Town Center = 3 annex units per age (A, B, C). Vigo Christmas lights on all of them + giant tree on A."
+}

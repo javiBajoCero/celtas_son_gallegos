@@ -72,6 +72,14 @@ foreach ($rel in $existing) { if ((Hash (Join-Path $bk $rel)) -ne $origHash[$rel
 Check $backupOk2 'second install keeps the original backups'
 Check ($o2 -match '0 files installed') 'second install skips files that are already up to date'
 
+# 4b. auto mode (what Steam runs before the game): must not ask anything and change nothing now
+Write-Host "`n[auto]"
+$o5 = Run 'auto'
+$backupOk3 = $true
+foreach ($rel in $existing) { if ((Hash (Join-Path $bk $rel)) -ne $origHash[$rel]) { $backupOk3 = $false } }
+Check ($o5 -match '0 files installed') 'auto mode runs without questions and skips up-to-date files'
+Check $backupOk3 'auto mode keeps the original backups'
+
 # 5. status
 Write-Host "`n[status]"
 $o3 = Run 'status'

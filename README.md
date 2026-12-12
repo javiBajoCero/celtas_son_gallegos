@@ -22,6 +22,14 @@ Why copying and not Steam Workshop? The game preloads its data (unit sounds espe
 mods are applied, so workshop mods don't take effect. Overwriting the files is the only way that
 works, and the backup makes it safe.
 
+## Publishing an update to Steam Workshop
+
+Double-click **`publicar_en_steam.bat`**. It copies only what players need (no `.git`, no backups)
+and uploads it as an update of the existing item 3391782739 using SteamCMD, Valve's official
+command-line tool. You type your Steam password and Steam Guard code into SteamCMD yourself.
+The first time, download SteamCMD from https://developer.valvesoftware.com/wiki/SteamCMD and unzip
+it to `C:\steamcmd`.
+
 ## Tools
 
 | Tool | What it does |
@@ -35,12 +43,43 @@ SLP Studio needs Python 3 (python.org). Pillow is installed automatically the fi
 **Editing in Paint:** magenta `255,0,255` = transparent, purple `128,0,128` = shadow, and the
 player-1 blue shades become player colour.
 
+## What the mod changes (Celts only)
+
+| Celt building | Change | Sprite |
+|---|---|---|
+| Market (Feudal / Castle / Imperial) | GADIS sign, empanadas, pulpo á feira plates, copper pulpo pot | `30001` / `30002` / `30003.slp` |
+| Wonder | Cathedral of Santiago: twin Obradoiro towers, scallop shell, baroque dome, golden granite | `3538.slp` (Celt-only sprite) |
+| House (all ages) | Hórreo next to the house | `30011` / `30012` / `30013.slp` |
+| Barracks (all ages) | "GUARDIA CIVIL" plaque, seized bales and a little pile of white powder at the entrance | `30031` / `30032` / `30033.slp` |
+| Dock (all ages) | Piles of nasas (octopus pots: black mesh, yellow floats) and a few loose octopuses on the boards | `30051` / `30052` / `30053.slp` (only the building piece of the dock is swapped) |
+| Fishing Ship → **Percebeiro** | Motor boat without sail, two percebeiros in wetsuits and orange vests with their scrapers, cargo full of percebes, player-colour flag. Renamed *Percebeiro* (Spanish and English texts) | `30041.slp` |
+| King → **Feijoo** | Renamed *Feijoo*, 1.5x bigger, dark suit, white shirt, tie in player colour, grey hair and glasses (all animations) | `30061`–`30064.slp` |
+| Castle | Sede del PP de Galicia: big "PP DE GALICIA" plaque, "SEDE" plaque and a white/blue flag on the tower | `30071.slp` |
+| Town Center (all ages) | Vigo Christmas lights everywhere: bulbs on every eave and ridge, garlands across the roofs, light curtains hanging from the eaves, and the giant Vigo Christmas tree with a star | `30081`–`30115.slp` (all 3 annex pieces per age) |
+| Stone / Fortified Wall | Walls of Lugo: dark slate, round towers (*cubos*), and a rubia gallega cow on some segments (random) | `30021` / `30022.slp` |
+
+Because most Celt buildings share their sprites with the Britons, French and Spanish, the new
+art uses **new sprite numbers (30001+)**, and the patched data files in `resources\_common\dat\`
+point *only the Celts* at them. Other civs are untouched.
+
+### Adding another Celt building
+
+1. Open **SLP Studio**, find the original sprite (the IDs are listed by `tools\celt_patch.py`),
+   export it, edit it, and save it into the mod as a new number (e.g. `30021.slp`).
+2. Add the building to `tools\celt_graphics.json` (unit id and new sprite number).
+3. Run `python tools\celt_patch.py`. It reads the ORIGINAL data files (from `backup_original`
+   if the mod is installed, otherwise from the game) and writes the patched ones into the repo.
+4. Run `install_mod.bat`.
+
+Note: patched data files make the game differ from unmodded players, so play multiplayer only with
+people who have the same mod.
+
 ## Notes
 
-- Graphics are shared by architecture set. `2275.slp` (the GADIS market) is the Western European
-  market, so it currently appears for Britons, Franks, Goths, Teutons and Vikings as well as the
-  Celts. A Celt-only change requires editing the game's data file (`empires2_x1_p1.dat`) so that
-  only the Celts point to new graphic and sound IDs. This is planned.
+- `resources\_common\drs\graphics\2275.slp` is now the ORIGINAL Central European market again, so
+  Goths, Teutons, Vikings and Huns look normal. Javi's first GADIS market art is kept in
+  `art\2275_gadis_market_central_european.slp`. You can delete `2275.slp` from the mod with
+  `git rm`; the installer restores the original on uninstall either way.
 - `resources\_common\drs\sounds\puesyoestabacagando.wav` is never loaded by the game, because sound
   files must be named after a sound ID (e.g. `5322.wav`).
 

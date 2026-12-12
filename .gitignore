@@ -4,3 +4,6 @@ backup_restored_*/
 # your local game path
 tools/game_path.txt
 __pycache__/
+
+# steamcmd if you unzip it inside tools
+tools/steamcmd/

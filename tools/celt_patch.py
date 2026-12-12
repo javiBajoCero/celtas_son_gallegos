@@ -1,0 +1,190 @@
+"""
+celt_patch.py - give the CELTS (and only the Celts) their own building graphics.
+
+How it works
+  Every civ has its own copy of every unit/building in the game's data file
+  (empires2_x1_p1.dat for the base game, empires2_x2_p1.dat with the expansions).
+  Most Celt buildings share their sprites with the Britons, French and Spanish.
+  This script:
+    1. reads the ORIGINAL data files from your game folder (never changes them),
+    2. for each building listed in celt_graphics.json, copies its graphic entry,
+       pointing the copy at a NEW sprite number (e.g. 30001.slp),
+    3. points only the Celts' building at that copy,
+    4. writes the patched data files into this repo: resources/_common/dat/
+  install_mod.bat then copies them into the game (backing up the originals).
+
+Run:  python celt_patch.py            (finds the game like the installer does)
+      python celt_patch.py "D:\\Steam\\steamapps\\common\\Age2HD"
+"""
+import json
+import os
+import struct
+import sys
+import zlib
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import dat57  # noqa: E402
+
+TOOLS = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.dirname(TOOLS)
+CONFIG = os.path.join(TOOLS, 'celt_graphics.json')
+OUT_DIR = os.path.join(REPO, 'resources', '_common', 'dat')
+DAT_FILES = ['empires2_x1_p1.dat', 'empires2_x2_p1.dat']
+CIV = 'Celts'
+
+
+def find_game():
+    if len(sys.argv) > 1:
+        return sys.argv[1]
+    try:
+        from slp_studio import find_game_folder  # same detection as SLP Studio
+        return find_game_folder()
+    except Exception:
+        return None
+
+
+def patch(raw, changes, log):
+    """changes: {unit_id: new_slp} or {unit_id: {"slp":..., "frames":..., "sequence":...}}.
+    frames/sequence are optional: e.g. frames=2 + sequence=6 gives every wall direction two
+    variants that the game picks at random (the same trick houses use for their 3 looks)."""
+    opts = {u: (v if isinstance(v, dict) else {'slp': v}) for u, v in changes.items()}
+    changes = {u: int(o.get('slp', 0)) for u, o in opts.items()}
+    _s, gr, _e, head = dat57.read_head(raw)
+    gaia = raw.find(b'Gaia\x00', head['graphics_end'])
+    civs, civ_end = dat57.read_civs(raw, gaia)
+    civ = next((c for c in civs if c['name'] == CIV), None)
+    if civ is None:
+        raise SystemExit(f'{CIV} not found in data file')
+
+    buf = bytearray(raw)
+    next_id = head['ng']
+    clones = {}          # (source graphic id, new slp) -> new graphic id
+    new_records = []
+    def clone(uid, src, new_slp):
+        nonlocal next_id
+        key = (src, new_slp)
+        if key not in clones:
+            g = gr[src]
+            rec = bytearray(raw[g['_start']:g['_end']])
+            name = ('C' + g['name'])[:20].encode('latin-1').ljust(21, b'\0')
+            rec[0:21] = name
+            struct.pack_into('<i', rec, g['slp_off'] - g['_start'], new_slp)
+            struct.pack_into('<h', rec, g['id_off'] - g['_start'], next_id)
+            o = opts[uid]
+            if 'frames' in o:     # frames per angle (uint16, 17 bytes before the id)
+                struct.pack_into('<H', rec, g['id_off'] - g['_start'] - 17, int(o['frames']))
+            if 'sequence' in o:   # sequence type flags (byte just before the id)
+                rec[g['id_off'] - g['_start'] - 1] = int(o['sequence'])
+            clones[key] = next_id
+            new_records.append(bytes(rec))
+            log(f'   graphic {src} ({g["name"]}, {g["slp"]}.slp) -> copy {next_id} using {new_slp}.slp')
+            next_id += 1
+        return clones[key]
+
+    for uid, new_slp in changes.items():
+        u = civ['units'].get(uid)
+        if u is None:
+            log(f'   unit {uid} not in this data file - skipped')
+            continue
+        o = opts[uid]
+        src = u['standing'][0]
+        if src in gr and new_slp > 0 and 'delta_slp' not in o:
+            struct.pack_into('<h', buf, u['standing_off'], clone(uid, src, new_slp))
+            log(f'   Celt unit {uid} {u["name"]}: standing graphic {src} -> {clones[(src, new_slp)]}')
+        if 'delta_slp' in o and src in gr:
+            # composite graphic (e.g. docks): copy it and swap only the listed pieces
+            g = gr[src]
+            key = ('parent', src, new_slp, tuple(sorted(o['delta_slp'].items())))
+            if key not in clones:
+                rec = bytearray(raw[g['_start']:g['_end']])
+                rec[0:21] = ('C' + g['name'])[:20].encode('latin-1').ljust(21, b'\0')
+                if new_slp > 0:          # the composite's own sprite changes too
+                    struct.pack_into('<i', rec, g['slp_off'] - g['_start'], new_slp)
+                struct.pack_into('<h', rec, g['id_off'] - g['_start'], next_id)
+                clones[key] = next_id
+                next_id += 1
+                for i, dl in enumerate(g['deltas']):
+                    sub = dl[0]
+                    if sub in gr and str(gr[sub]['slp']) in o['delta_slp']:
+                        nid = clone(uid, sub, int(o['delta_slp'][str(gr[sub]['slp'])]))
+                        struct.pack_into('<h', rec, g['deltas_off'] - g['_start'] + 16 * i, nid)
+                        log(f'   graphic {src} ({g["name"]}): piece {sub} ({gr[sub]["slp"]}.slp) -> {nid}')
+                new_records.append(bytes(rec))
+            struct.pack_into('<h', buf, u['standing_off'], clones[key])
+            log(f'   Celt unit {uid} {u["name"]}: standing graphic {src} -> {clones[key]}')
+        if 'walking_slp' in o and 'walking_off' in u and u['walking'][0] in gr:
+            w = u['walking'][0]
+            struct.pack_into('<h', buf, u['walking_off'], clone(uid, w, int(o['walking_slp'])))
+            log(f'   Celt unit {uid} {u["name"]}: walking graphic {w} -> {clones[(w, int(o["walking_slp"]))]}')
+        if 'dying_slp' in o and u['dying'] in gr:      # dying graphic sits right after the 2 standing ids
+            dg = u['dying']
+            struct.pack_into('<h', buf, u['standing_off'] + 4, clone(uid, dg, int(o['dying_slp'])))
+            log(f'   Celt unit {uid} {u["name"]}: dying graphic {dg} -> {clones[(dg, int(o["dying_slp"]))]}')
+        if 'name_id' in o:      # language string ids (see celt_strings.json)
+            struct.pack_into('<H', buf, u['_start'] + 5, int(o['name_id']))
+            log(f'   Celt unit {uid}: name string {u["lang_name"]} -> {o["name_id"]}')
+        if 'create_id' in o:
+            struct.pack_into('<H', buf, u['_start'] + 7, int(o['create_id']))
+
+    n_new = len(new_records)
+    ng = head['ng']
+    p_end = head['ptrs_off'] + 4 * ng
+    out = (bytes(buf[:head['ng_off']]) + struct.pack('<h', ng + n_new)
+           + bytes(buf[head['ptrs_off']:p_end]) + struct.pack('<i', 1) * n_new
+           + bytes(buf[p_end:head['graphics_end']]) + b''.join(new_records)
+           + bytes(buf[head['graphics_end']:]))
+    # verify: everything parses, the tail is untouched, and the Celts point at the new sprites
+    _s2, gr2, _e2, head2 = dat57.read_head(out)
+    civs2, civ_end2 = dat57.read_civs(out, out.find(b'Gaia\x00', head2['graphics_end']))
+    shift = len(out) - len(raw)
+    assert out[civ_end2:] == raw[civ_end:], 'data after the civilizations changed!'
+    assert civ_end2 - civ_end == shift
+    c2 = next(c for c in civs2 if c['name'] == CIV)
+    for uid, new_slp in changes.items():
+        o = opts[uid]
+        if 'delta_slp' in o and uid in c2['units']:
+            pieces = [gr2[d[0]]['slp'] for d in gr2[c2['units'][uid]['standing'][0]]['deltas'] if d[0] in gr2]
+            assert all(int(v) in pieces for v in o['delta_slp'].values()), f'unit {uid} pieces not patched'
+        if new_slp > 0 and uid in c2['units'] and c2['units'][uid]['standing'][0] in gr2:
+            assert gr2[c2['units'][uid]['standing'][0]]['slp'] == new_slp, f'unit {uid} not patched'
+    for other in civs2:
+        if other['name'] != CIV:
+            for uid in changes:
+                if uid in other['units']:
+                    assert other['units'][uid]['standing'][0] < ng, f'{other["name"]} was changed!'
+                    assert other['units'][uid].get('walking', (0,))[0] < ng, f'{other["name"]} was changed!'
+    return out
+
+
+def main():
+    cfg = json.load(open(CONFIG, encoding='utf-8'))
+    keys = ('slp', 'frames', 'sequence', 'walking_slp', 'dying_slp', 'name_id', 'create_id', 'delta_slp')
+    changes = {int(k): {kk: vv for kk, vv in v.items() if kk in keys}
+               for k, v in list(cfg['buildings'].items()) + list(cfg.get('units', {}).items())}
+    game = find_game()
+    if not game or not os.path.isdir(game):
+        raise SystemExit('Game folder not found. Run:  python celt_patch.py "path\\to\\Age2HD"')
+    os.makedirs(OUT_DIR, exist_ok=True)
+    for name in DAT_FILES:
+        src = os.path.join(game, 'resources', '_common', 'dat', name)
+        backup = os.path.join(REPO, 'backup_original', 'resources', '_common', 'dat', name)
+        if os.path.isfile(backup):
+            src = backup          # the game copy may already be the patched one
+        if not os.path.isfile(src):
+            print(f'{name}: not found, skipped')
+            continue
+        print(f'{name}  (from {src})')
+        raw = zlib.decompress(open(src, 'rb').read(), -15)
+        if raw.find(b'CMRKT') != -1 and src != backup:
+            raise SystemExit(f'{src} already looks patched. Restore the original game files first.')
+        out = patch(raw, changes, print)
+        co = zlib.compressobj(9, zlib.DEFLATED, -15)
+        data = co.compress(out) + co.flush()
+        with open(os.path.join(OUT_DIR, name), 'wb') as f:
+            f.write(data)
+        print(f'   written {os.path.join(OUT_DIR, name)}  ({len(data)} bytes)')
+    print('Done. Run install_mod.bat to put it in the game.')
+
+
+if __name__ == '__main__':
+    main()

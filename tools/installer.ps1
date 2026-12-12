@@ -74,6 +74,10 @@ function Ask-Game {
 }
 
 function Get-Game {
+    if ($Action -eq 'auto') {          # never ask questions when started from Steam
+        if ($GamePath -and (Test-Game $GamePath)) { return $GamePath }
+        return (Find-Game)
+    }
     if ($GamePath) {
         if (Test-Game $GamePath) { return $GamePath }
         Write-Bad "-GamePath $GamePath has no resources\_common\drs inside."
@@ -217,6 +221,34 @@ function Do-Status($game) {
     if ($missing) { Write-Host "Not installed: $missing" }
 }
 
+function Do-Shortcut($game) {
+    $desk = [Environment]::GetFolderPath('Desktop')
+    $lnk = Join-Path $desk 'Celtas son Gallegos.lnk'
+    $sh = New-Object -ComObject WScript.Shell
+    $sc = $sh.CreateShortcut($lnk)
+    $sc.TargetPath = Join-Path $Repo 'install_mod.bat'
+    $sc.WorkingDirectory = $Repo
+    $exe = Join-Path $game 'AoK HD.exe'
+    if (Test-Path -LiteralPath $exe) { $sc.IconLocation = "$exe,0" }
+    $sc.Description = 'Instalar / desinstalar Celtas son Gallegos'
+    $sc.Save()
+    Write-Ok "Acceso directo creado en el escritorio: $lnk"
+}
+
+function Show-LaunchOption {
+    $bat = Join-Path $Repo 'install_mod.bat'
+    $line = '"' + $bat + '" auto %command%'
+    Write-Title 'Instalar automaticamente al darle a JUGAR en Steam'
+    Write-Host '1. En Steam: clic derecho en Age of Empires II (2013) > Propiedades'
+    Write-Host '2. En "Opciones de lanzamiento" pega esta linea (ya esta copiada al portapapeles):'
+    Write-Host ''
+    Write-Host "   $line" -ForegroundColor Yellow
+    Write-Host ''
+    Write-Host 'Cada vez que juegues, el mod se instala/actualiza solo (tarda un segundo) y arranca el juego.'
+    Write-Host 'Para quitarlo, borra esa linea y usa la opcion 2 (desinstalar).'
+    try { Set-Clipboard -Value $line } catch { }
+}
+
 # -------------------------------------------------------------------- menu
 try { $Host.UI.RawUI.WindowTitle = 'Celtas son Gallegos - installer' } catch { }
 Write-Host ''
@@ -226,14 +258,20 @@ Write-Host '  ==============================================' -ForegroundColor C
 Write-Host '     Age of Empires II HD mod - by Javi el fodechincho'
 
 $game = Get-Game
-if (-not $game) { Write-Bad 'No game folder - nothing to do.'; exit 1 }
+if (-not $game) {
+    if ($Action -eq 'auto') { exit 0 }   # Steam start: just launch the game
+    Write-Bad 'No game folder - nothing to do.'; exit 1
+}
 
 if ($Action) {
     switch ($Action.ToLower()) {
         'install'   { Do-Install $game }
         'uninstall' { Do-Uninstall $game }
         'status'    { Do-Status $game }
-        default     { Write-Bad "Unknown action $Action (use install, uninstall or status)" }
+        'auto'      { $script:Yes = $true
+                      if (Test-GameRunning) { exit 0 }
+                      Do-Install $game }
+        default     { Write-Bad "Unknown action $Action (use install, uninstall, status or auto)" }
     }
     exit 0
 }
@@ -246,6 +284,8 @@ while ($true) {
     Write-Host '  3) Status - what is installed'
     Write-Host '  4) Open SLP Studio (graphics viewer/editor)'
     Write-Host '  5) Change game folder'
+    Write-Host '  6) Create a desktop shortcut'
+    Write-Host '  7) Install automatically every time you press PLAY in Steam'
     Write-Host '  Q) Quit'
     $c = Read-Host 'Choose'
     try {
@@ -256,8 +296,10 @@ while ($true) {
             '4' { Start-Process -FilePath (Join-Path $PSScriptRoot 'run_slp_studio.bat') -WorkingDirectory $PSScriptRoot }
             '5' { if (Test-Path -LiteralPath $GameCfg) { Remove-Item -LiteralPath $GameCfg }
                   $g = Ask-Game; if ($g) { $game = $g } }
+            '6' { Do-Shortcut $game }
+            '7' { Show-LaunchOption }
             'Q' { exit 0 }
-            default { Write-Warn 'Pick 1-5 or Q.' }
+            default { Write-Warn 'Pick 1-7 or Q.' }
         }
     } catch {
         Write-Bad "Something went wrong: $($_.Exception.Message)"
