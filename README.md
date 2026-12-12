@@ -1,11 +1,16 @@
 # celtas_son_gallegos
 
-Age of Empires II **HD** (2013) mod that makes the Celts more *gallegos*: GADIS markets, Galician
-taunts, music and menu art.
+Age of Empires II **HD** (2013) mod that makes the Celts more *galegos*, with millennial humour and
+cheap pop culture: GADIS markets, the Cathedral of Santiago, hórreos, the walls of Lugo with cows,
+King Feijoo, percebeiros, narcolanchas, Vigo's Christmas lights and more.
+
+**Only the Celts change.** Britons, Franks, Spanish and every other civ stay exactly as they were.
+
+Steam Workshop item: 3391782739.
 
 ## Install / uninstall
 
-Double-click **`install_mod.bat`**. A menu opens:
+Close the game, then double-click **`install_mod.bat`**. A menu opens:
 
 1. **Install / update.** Before any game file is overwritten, the original is copied to
    `backup_original\` (only the first time, so the backup always holds the untouched original).
@@ -14,74 +19,117 @@ Double-click **`install_mod.bat`**. A menu opens:
 3. **Status.** Shows which mod files are installed, outdated or missing.
 4. **Open SLP Studio.**
 5. **Change game folder.**
+6. **Desktop shortcut.** Creates a shortcut that installs the mod.
+7. **Steam launch option.** Shows the line to paste into Steam so the mod installs itself every
+   time you start the game: right-click the game in Steam → Properties → Launch options, and paste
+   the path to `install_mod.bat` followed by `auto %command%`. It installs quietly, then starts the
+   game.
 
 The game folder is found automatically through Steam. If that fails, the installer asks for the
-path once and remembers it in `tools\game_path.txt`. Close the game before installing.
+path once and remembers it in `tools\game_path.txt`.
 
-Why copying and not Steam Workshop? The game preloads its data (unit sounds especially) before
+Why copying and not just Steam Workshop? The game preloads its data (unit sounds especially) before
 mods are applied, so workshop mods don't take effect. Overwriting the files is the only way that
 works, and the backup makes it safe.
 
-## Publishing an update to Steam Workshop
-
-Double-click **`publicar_en_steam.bat`**. It copies only what players need (no `.git`, no backups)
-and uploads it as an update of the existing item 3391782739 using SteamCMD, Valve's official
-command-line tool. You type your Steam password and Steam Guard code into SteamCMD yourself.
-The first time, download SteamCMD from https://developer.valvesoftware.com/wiki/SteamCMD and unzip
-it to `C:\steamcmd`.
-
-## Tools
-
-| Tool | What it does |
-|---|---|
-| `tools\run_slp_studio.bat` | **SLP Studio**: browse all game graphics (`resources\_common\drs\graphics`) or the mod's, play animations in any player colour, export frames to PNG, edit a frame in Paint and re-import it, build a new SLP from a folder of PNGs, set hotspots, and save into the mod. It never writes into the game folder. |
-| `tools\slp.py` | Python library to read and write SLP 2.0N sprites (used by SLP Studio). |
-| `tools\installer.ps1` | The installer logic behind `install_mod.bat`. |
-
-SLP Studio needs Python 3 (python.org). Pillow is installed automatically the first time.
-
-**Editing in Paint:** magenta `255,0,255` = transparent, purple `128,0,128` = shadow, and the
-player-1 blue shades become player colour.
+After installing, start a new game with the **Celts** to see the changes.
 
 ## What the mod changes (Celts only)
+
+### Buildings
 
 | Celt building | Change | Sprite |
 |---|---|---|
 | Market (Feudal / Castle / Imperial) | GADIS sign, empanadas, pulpo á feira plates, copper pulpo pot | `30001` / `30002` / `30003.slp` |
 | Wonder | Cathedral of Santiago: twin Obradoiro towers, scallop shell, baroque dome, golden granite | `3538.slp` (Celt-only sprite) |
 | House (all ages) | Hórreo next to the house | `30011` / `30012` / `30013.slp` |
-| Barracks (all ages) | "GUARDIA CIVIL" plaque, seized bales and a little pile of white powder at the entrance | `30031` / `30032` / `30033.slp` |
-| Dock (all ages) | Piles of nasas (octopus pots: black mesh, yellow floats) and a few loose octopuses on the boards | `30051` / `30052` / `30053.slp` (only the building piece of the dock is swapped) |
-| Fishing Ship → **Percebeiro** | Motor boat without sail, two percebeiros in wetsuits and orange vests with their scrapers, cargo full of percebes, player-colour flag. Renamed *Percebeiro* (Spanish and English texts) | `30041.slp` |
-| King → **Feijoo** | Renamed *Feijoo*, 1.5x bigger, dark suit, white shirt, tie in player colour, grey hair and glasses (all animations) | `30061`–`30064.slp` |
-| Castle | Sede del PP de Galicia: big "PP DE GALICIA" plaque, "SEDE" plaque and a white/blue flag on the tower | `30071.slp` |
-| Town Center → research **Vigo en Navidad** | New Celt-only technology at the Town Center (Feudal Age, 400 gold, 45 s). It switches on Vigo's Christmas lights (bulbs on every eave and ridge, garlands, light curtains and the giant tree) and gives commerce +20%: Trade Carts and Trade Cogs +20% speed, market fee -20%. The lights stay on after aging up. | `30091`–`30115.slp`, `tools\vigo_tech.py` |
 | Stone / Fortified Wall | Walls of Lugo: dark slate, round towers (*cubos*), and a rubia gallega cow on some segments (random) | `30021` / `30022.slp` |
+| Barracks (all ages) | Guardia Civil: "GUARDIA CIVIL" plaque, seized bales and a pile of white powder at the entrance | `30031` / `30032` / `30033.slp` |
+| Dock (all ages) | Piles of nasas (octopus pots: black mesh, yellow floats) and loose octopuses on the boards | `30051` / `30052` / `30053.slp` |
+| Castle | Sede del PP de Galicia: big "PP DE GALICIA" plaque, "SEDE" plaque and a white/blue flag | `30071.slp` |
+| Town Center | Vigo's Christmas lights, after researching *Vigo en Navidad* (see below) | `30081`–`30115.slp` |
 
-Because most Celt buildings share their sprites with the Britons, French and Spanish, the new
-art uses **new sprite numbers (30001+)**, and the patched data files in `resources\_common\dat\`
-point *only the Celts* at them. Other civs are untouched.
+### Units
 
-### Adding another Celt building
+| Celt unit | Change | Sprite |
+|---|---|---|
+| King → **Feijoo** | Renamed *Feijoo*. Slim man in a dark suit, white shirt, tie in player colour, grey hair and glasses, 1.5x bigger (all animations) | `30061`–`30064.slp` |
+| Fishing Ship → **Percebeiros** | Motor boat without sail, two percebeiros in wetsuits and orange vests with their scrapers, cargo full of percebes, player-colour flag | `30041.slp` |
+| Fire Ship → **Narcolancha** | Dark speedboat with a white stripe, no sails, and a mountain of white taped bales on deck | `30121.slp` |
+| Fast Fire Ship → **Narcolancha rápida** | Same, from the fast fire ship hull | `30122.slp` |
+| Villagers (men and women) | Say "pues yo estaba cagando" on about 1 in 5 clicks; the normal Celt voices play the rest of the time | `sounds\30001.wav` |
 
-1. Open **SLP Studio**, find the original sprite (the IDs are listed by `tools\celt_patch.py`),
-   export it, edit it, and save it into the mod as a new number (e.g. `30021.slp`).
-2. Add the building to `tools\celt_graphics.json` (unit id and new sprite number).
-3. Run `python tools\celt_patch.py`. It reads the ORIGINAL data files (from `backup_original`
-   if the mod is installed, otherwise from the game) and writes the patched ones into the repo.
-4. Run `install_mod.bat`.
+### New technology: Vigo en Navidad
 
-Note: patched data files make the game differ from unmodded players, so play multiplayer only with
+Researched at the Town Center (Feudal Age, 400 gold, 45 s), with its own Christmas-tree icon.
+
+- Switches on Vigo's Christmas lights on the Town Center: bulbs on every eave and ridge,
+  garlands, light curtains and the giant tree. The lights stay on after aging up.
+- Commerce +20%: Trade Carts and Trade Cogs +20% speed, market fee -20%.
+
+Names and tooltips are in Spanish and English.
+
+## Tools
+
+| Tool | What it does |
+|---|---|
+| `tools\run_slp_studio.bat` | **SLP Studio**: browse all game graphics or the mod's, play animations in any player colour, export frames to PNG, edit a frame in Paint and re-import it, build a new SLP from a folder of PNGs, set hotspots, and save into the mod. It never writes into the game folder. |
+| `tools\slp.py` | Python library to read and write SLP 2.0N sprites (used by SLP Studio). |
+| `tools\celt_patch.py` | Builds the patched data files (`resources\_common\dat\`) from the ORIGINAL ones: points the Celts at the new sprites, renames units, adds the voice lines and the Vigo technology. |
+| `tools\celt_graphics.json` | The list of Celt changes `celt_patch.py` applies (sprites, names, voices, Vigo tech settings). |
+| `tools\dat57.py` | Reader for the HD data files (graphics, units, civs, technologies, effects, sounds). |
+| `tools\vigo_tech.py` | Adds the *Vigo en Navidad* technology and the lit Town Center pieces. |
+| `tools\sound_patch.py` | Adds Celt-only voice lines to existing unit sounds. |
+| `tools\strings_patch.py` + `tools\celt_strings.json` | Adds the mod's names and tooltips to the Spanish and English text files. |
+| `tools\installer.ps1` | The installer logic behind `install_mod.bat`. |
+| `tools\test_installer.bat` | Self-test of the installer on a fake game folder (never touches the real game). |
+
+SLP Studio and the patch scripts need Python 3 (python.org). Pillow is installed automatically the
+first time SLP Studio runs.
+
+**Editing in Paint:** magenta `255,0,255` = transparent, purple `128,0,128` = shadow, and the
+player-1 blue shades become player colour.
+
+## How it works
+
+Most Celt buildings and units share their sprites with the Britons, French and Spanish, so the new
+art uses **new sprite numbers (30001+)**, and the patched data files point *only the Celts* at
+them. `celt_patch.py` checks that every other civ is unchanged before it writes anything.
+
+### Adding another change
+
+1. Open **SLP Studio**, find the original sprite, export it, edit it, and save it into the mod as a
+   new number (e.g. `30131.slp`).
+2. Add the unit or building to `tools\celt_graphics.json` (unit id and new sprite number).
+3. New names or tooltips go in `tools\celt_strings.json`. Text ids must be unused and **below
+   32768** (the game can't read higher ones and shows internal names instead). A button's tooltip
+   is its text id + 20000.
+4. New voice lines: save a 16-bit mono 16000 Hz wav as `resources\_common\drs\sounds\<number>.wav`
+   (the game finds sounds by number, not by name) and add an entry to `voices` in
+   `celt_graphics.json`. `chance` is the percentage of clicks that play it.
+5. Run `python tools\celt_patch.py` and `python tools\strings_patch.py`. They read the ORIGINAL
+   files (from `backup_original` if the mod is installed, otherwise from the game) and write the
+   patched ones into the repo.
+6. Run `install_mod.bat`.
+
+Patched data files make the game differ from unmodded players, so play multiplayer only with
 people who have the same mod.
+
+## Publishing an update to Steam Workshop
+
+Use the game's own mod uploader. The Workshop description is in `_publish-info.txt`; keep it short
+(about 250 characters), because the uploader cuts off anything longer.
+
+`publicar_en_steam.bat` is an alternative that uploads with SteamCMD, Valve's command-line tool
+(download it from https://developer.valvesoftware.com/wiki/SteamCMD and unzip it to
+`C:\steamcmd`). You type your Steam password and Steam Guard code into SteamCMD yourself.
 
 ## Notes
 
-- Celt villagers (men and women) say "pues yo estaba cagando" on about 1 in 5 clicks. The audio is
-  `resources\_common\drs\sounds\30001.wav`: the game finds sounds by number, not by name. The
-  chance is set in the `voices` section of `tools\celt_graphics.json`. To add another voice line,
-  save it as a 16-bit mono 16000 Hz wav with a free number and add an entry there.
-- The Central European market (`2275.slp`) is no longer part of the mod, so Goths, Teutons,
-  Vikings and Huns keep their normal market. The first GADIS market drawing is kept in
-  `art\2275_gadis_market_central_european.slp`.
+- The first GADIS market drawing (made for the Central European market by mistake) is kept in
+  `art\2275_gadis_market_central_european.slp`. It is not installed, so Goths, Teutons, Vikings
+  and Huns keep their normal market.
+- If the old Workshop version and the local copy in `mods\` are both enabled in the game, disable
+  one of them.
 
 Made by Javi el fodechincho
