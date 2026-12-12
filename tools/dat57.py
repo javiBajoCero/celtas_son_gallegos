@@ -40,7 +40,7 @@ def read_unit(r):
     if t==60:
         r.u('5b'); r.u('f')
     if t>=70:
-        u['costs']=[r.u('3h') for _ in range(3)]; u['train_time']=r.u('h'); u['train_location']=r.u('h'); r.u('b')
+        u['costs_off']=r.p; u['costs']=[r.u('3h') for _ in range(3)]; u['train_time']=r.u('h'); u['train_location']=r.u('h'); r.u('b')
         r.u('2f'); r.u('b'); r.u('b'); u['garrison_graphic']=r.u('i'); r.u('f'); r.u('b'); r.u('3f'); r.u('i')
         u['special_graphic']=r.u('i'); r.u('b'); r.u('h')
     if t==80:

@@ -440,12 +440,13 @@
   "_walls": "Walls: frames=2 per direction (plain, with cow); sequence=6 = directional + random variant, like houses.",
   "units": {
     "13": {
-      "name": "Fishing Ship -> Percebeiro (motor boat, wetsuit crew, percebes)",
+      "name": "Fishing Ship -> Percebeiro (motor boat, wetsuit crew, percebes); fishes 2.5x faster",
       "copied_from": 444,
       "slp": 30041,
       "walking_slp": 30041,
       "name_id": 9019,
-      "create_id": 9020
+      "create_id": 9020,
+      "work_rate": 0.7
     },
     "434": {
       "name": "King -> Feijoo: slim, suit, glasses, grey hair, player-colour tie, 1.5x",
@@ -590,6 +591,148 @@
       "name": "Woad Raider corpse -> Hurzos lying",
       "copied_from": 1599,
       "slp": 30165
+    },
+    "83": {
+      "name": "Villager task unit",
+      "cost": {
+        "0": 75
+      }
+    },
+    "293": {
+      "name": "Villager task unit",
+      "cost": {
+        "0": 75
+      }
+    },
+    "118": {
+      "name": "Villager task unit",
+      "cost": {
+        "0": 75
+      }
+    },
+    "212": {
+      "name": "Villager task unit",
+      "cost": {
+        "0": 75
+      }
+    },
+    "123": {
+      "name": "Villager task unit",
+      "cost": {
+        "0": 75
+      }
+    },
+    "218": {
+      "name": "Villager task unit",
+      "cost": {
+        "0": 75
+      }
+    },
+    "124": {
+      "name": "Villager task unit",
+      "cost": {
+        "0": 75
+      }
+    },
+    "220": {
+      "name": "Villager task unit",
+      "cost": {
+        "0": 75
+      }
+    },
+    "156": {
+      "name": "Villager task unit",
+      "cost": {
+        "0": 75
+      }
+    },
+    "222": {
+      "name": "Villager task unit",
+      "cost": {
+        "0": 75
+      }
+    },
+    "579": {
+      "name": "Villager task unit",
+      "cost": {
+        "0": 75
+      }
+    },
+    "581": {
+      "name": "Villager task unit",
+      "cost": {
+        "0": 75
+      }
+    },
+    "120": {
+      "name": "Forager: food 1.5x faster, costs 75 food",
+      "cost": {
+        "0": 75
+      },
+      "work_rate": 0.465
+    },
+    "354": {
+      "name": "Forager: food 1.5x faster, costs 75 food",
+      "cost": {
+        "0": 75
+      },
+      "work_rate": 0.465
+    },
+    "122": {
+      "name": "Hunter: food 1.5x faster, costs 75 food",
+      "cost": {
+        "0": 75
+      },
+      "work_rate": 0.615
+    },
+    "216": {
+      "name": "Hunter: food 1.5x faster, costs 75 food",
+      "cost": {
+        "0": 75
+      },
+      "work_rate": 0.615
+    },
+    "214": {
+      "name": "Farmer: food 1.5x faster, costs 75 food",
+      "cost": {
+        "0": 75
+      },
+      "work_rate": 0.795
+    },
+    "259": {
+      "name": "Farmer: food 1.5x faster, costs 75 food",
+      "cost": {
+        "0": 75
+      },
+      "work_rate": 0.795
+    },
+    "590": {
+      "name": "Shepherd: food 1.5x faster, costs 75 food",
+      "cost": {
+        "0": 75
+      },
+      "work_rate": 0.495
+    },
+    "592": {
+      "name": "Shepherd: food 1.5x faster, costs 75 food",
+      "cost": {
+        "0": 75
+      },
+      "work_rate": 0.495
+    },
+    "56": {
+      "name": "Fisherman: food 2.5x faster, costs 75 food",
+      "cost": {
+        "0": 75
+      },
+      "work_rate": 1.075
+    },
+    "57": {
+      "name": "Fisherwoman: food 2.5x faster, costs 75 food",
+      "cost": {
+        "0": 75
+      },
+      "work_rate": 1.075
     }
   },
   "_units": "'units' work like 'buildings'; walking_slp also replaces the moving graphic; name_id/create_id point to texts in celt_strings.json.",
@@ -746,5 +889,7 @@
     ],
     "self_to_delta": true,
     "_note": "towers -> slate cubos, arches -> Lugo granite gateway; flags and the old square shadows dropped (the new sprites carry their own shadows)"
-  }
+  },
+  "villagers": {},
+  "_villagers_note": "Celt villagers: cost 75 food (instead of 50); gather food 1.5x faster on land and 2.5x faster from the sea (fishermen on the shore and fishing boats). Values are the base rates; technologies still multiply on top."
 }

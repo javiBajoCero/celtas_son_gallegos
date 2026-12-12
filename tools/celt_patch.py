@@ -204,6 +204,14 @@ def patch(raw, changes, log, sound_specs=()):
                 if str(cls) in o['attack']:
                     struct.pack_into('<hh', buf, u['attacks_off'] + 4 * i, cls, int(o['attack'][str(cls)]))
             log(f'   Celt unit {uid}: attack {u["attacks"]} -> {o["attack"]}')
+        if 'work_rate' in o and 'work_rate_off' in u:
+            struct.pack_into('<f', buf, u['work_rate_off'], float(o['work_rate']))
+            log(f'   Celt unit {uid} {u["name"]}: work rate {u["work_rate"]:.2f} -> {o["work_rate"]}')
+        if 'cost' in o and 'costs_off' in u:
+            for i, (res, amt, flag) in enumerate(u['costs']):
+                if str(res) in o['cost']:
+                    struct.pack_into('<hhh', buf, u['costs_off'] + 6 * i, res, int(o['cost'][str(res)]), flag)
+            log(f'   Celt unit {uid} {u["name"]}: cost {u["costs"]} -> {o["cost"]}')
         if 'name_id' in o:      # language string ids (see celt_strings.json)
             struct.pack_into('<H', buf, u['_start'] + 5, int(o['name_id']))
             log(f'   Celt unit {uid}: name string {u["lang_name"]} -> {o["name_id"]}')
@@ -283,7 +291,7 @@ def patch(raw, changes, log, sound_specs=()):
 
 def main():
     cfg = json.load(open(CONFIG, encoding='utf-8'))
-    keys = ('slp', 'frames', 'sequence', 'walking_slp', 'dying_slp', 'attack_slp', 'hp', 'speed', 'attack', 'name_id', 'create_id', 'delta_slp', 'composite')
+    keys = ('slp', 'frames', 'sequence', 'walking_slp', 'dying_slp', 'attack_slp', 'hp', 'speed', 'attack', 'work_rate', 'cost', 'name_id', 'create_id', 'delta_slp', 'composite')
     changes = {int(k): {kk: vv for kk, vv in v.items() if kk in keys}
                for k, v in list(cfg['buildings'].items()) + list(cfg.get('units', {}).items())}
     for o in changes.values():          # "@name" = a shared spec defined at the top level of the json

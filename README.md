@@ -61,6 +61,7 @@ After installing, start a new game with the **Celts** to see the changes.
 | Woad Raider → **Hurzos** | Unique unit. A huge shirtless bruiser in player-colour shorts with a gold chain and a HURZOS tattoo on his right arm; fights with his fists. Very slow (speed 0.55, slower than a villager) but very strong: 170 HP / 26 attack, 10 against buildings. Speaks with his own two voice lines when clicked or ordered | `30161`–`30165.slp`, `sounds\30006`–`30007.wav` |
 | Elite Woad Raider → **Hurzos de élite** | The evolution: bigger belly, thicker arms and a big ginger cat sitting on his left shoulder. 280 HP / 42 attack, 18 against buildings, same slow speed and voices | `30171`–`30174.slp` |
 | Villagers (men and women) | Say "pues yo estaba cagando" on about 1 in 5 clicks; the normal Celt voices play the rest of the time | `sounds\30001.wav` |
+| Villagers (economy) | Cost **75 food** instead of 50, but gather food faster: farmers, hunters, foragers and shepherds **1.5x**, fishermen on the shore and fishing boats (Percebeiros) **2.5x**. Technologies still add their bonuses on top | data only |
 | Gates | Custom opening sound (Celt gates only; other civs keep the normal one) | `sounds\30002.wav` |
 | Burning buildings and ships | Custom fire sounds (Celt fires only; other civs keep the normal fire) | `sounds\30003`–`30005.wav` |
 
