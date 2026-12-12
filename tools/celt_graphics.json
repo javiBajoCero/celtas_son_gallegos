@@ -360,5 +360,23 @@
     "requires_age": 101,
     "button": 9,
     "icon": 118
-  }
+  },
+  "voices": [
+    {
+      "_note": "Celt male villager click: 'pues yo estaba cagando' 20% of the time",
+      "sound": 303,
+      "file": "cagando.wav",
+      "resource_id": 30001,
+      "chance": 20,
+      "civ": 13
+    },
+    {
+      "_note": "Celt female villager click",
+      "sound": 435,
+      "file": "cagando.wav",
+      "resource_id": 30001,
+      "chance": 20,
+      "civ": 13
+    }
+  ]
 }

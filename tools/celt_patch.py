@@ -246,6 +246,9 @@ def main():
         if cfg.get('vigo', {}).get('enabled'):
             import vigo_tech
             out = vigo_tech.add_vigo(out, raw, cfg['vigo'], print)
+        if cfg.get('voices'):
+            import sound_patch
+            out = sound_patch.add_voices(out, cfg['voices'], print)
         co = zlib.compressobj(9, zlib.DEFLATED, -15)
         data = co.compress(out) + co.flush()
         with open(os.path.join(OUT_DIR, name), 'wb') as f:

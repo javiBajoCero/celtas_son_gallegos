@@ -76,11 +76,12 @@ people who have the same mod.
 
 ## Notes
 
-- `resources\_common\drs\graphics\2275.slp` is now the ORIGINAL Central European market again, so
-  Goths, Teutons, Vikings and Huns look normal. Javi's first GADIS market art is kept in
-  `art\2275_gadis_market_central_european.slp`. You can delete `2275.slp` from the mod with
-  `git rm`; the installer restores the original on uninstall either way.
-- `resources\_common\drs\sounds\puesyoestabacagando.wav` is never loaded by the game, because sound
-  files must be named after a sound ID (e.g. `5322.wav`).
+- Celt villagers (men and women) say "pues yo estaba cagando" on about 1 in 5 clicks. The audio is
+  `resources\_common\drs\sounds\30001.wav`: the game finds sounds by number, not by name. The
+  chance is set in the `voices` section of `tools\celt_graphics.json`. To add another voice line,
+  save it as a 16-bit mono 16000 Hz wav with a free number and add an entry there.
+- The Central European market (`2275.slp`) is no longer part of the mod, so Goths, Teutons,
+  Vikings and Huns keep their normal market. The first GADIS market drawing is kept in
+  `art\2275_gadis_market_central_european.slp`.
 
 Made by Javi el fodechincho
