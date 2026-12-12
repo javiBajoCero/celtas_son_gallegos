@@ -52,3 +52,43 @@ def add_voices(raw, voices, log=print):
         struct.pack_into('<h', buf, start + 4, ni + 1)
         log(f'   sound {v["sound"]}: + {v["file"]} ({v["resource_id"]}.wav) {chance}% for civ {civ}')
     return bytes(buf)
+
+
+def add_celt_sounds(raw, specs, log=print):
+    """specs: list of {from_sound, file, resource_id, field, civ_name}.
+    Adds a NEW sound (copy of from_sound's settings, one item = the custom wav) at the end of the
+    sound table and points that civ's units that used from_sound in `field` at it. Other civs keep
+    the original sound."""
+    buf = bytearray(raw)
+    L = dat57.layout(bytes(buf))
+    # unit fields first (they sit after the sound table, so do it before inserting bytes)
+    r = dat57.R(raw, 8)
+    ntr = r.u('h'); used = r.u('h')
+    r.u(f'{ntr}i'); r.u(f'{ntr}i')
+    for _ in range(ntr):
+        r.u(f'{used}f'); r.b(16 * used)
+    npc = r.u('h'); r.b(36 * npc)
+    ns_off = r.p; ns = r.u('h'); recs = {}
+    for _ in range(ns):
+        start = r.p; sid = r.u('h'); delay = r.u('h'); ni = r.u('h'); cache = r.u('i')
+        r.b(ITEM * ni); recs[sid] = (start, delay, cache)
+    end_of_sounds = r.p
+    new_recs = b''
+    for k, sp in enumerate(specs):
+        new_id = ns + k
+        civ = next(c for c in L['civs'] if c['name'] == sp.get('civ_name', 'Celts'))
+        hit = 0
+        if sp['field'] != 'damage_graphics':        # graphics were already repointed by celt_patch
+            for uid, u in civ['units'].items():
+                if u.get(sp['field']) == sp['from_sound'] and (sp['field'] + '_off') in u:
+                    struct.pack_into('<h', buf, u[sp['field'] + '_off'], new_id); hit += 1
+        _, delay, cache = recs[sp['from_sound']]
+        items = sp.get('items') or [{'file': sp['file'], 'resource_id': sp['resource_id'], 'chance': 100}]
+        new_recs += struct.pack('<hhhi', new_id, delay, len(items), cache)
+        for it in items:
+            new_recs += it['file'].encode('latin-1')[:12].ljust(13, b'\0') + struct.pack('<ihhh', it['resource_id'], it['chance'], -1, -1)
+        sp = dict(sp, resource_id='/'.join(str(i['resource_id']) for i in items))
+        log(f'   new sound {new_id} = {sp["resource_id"]}.wav, used by {hit} {sp.get("civ_name","Celts")} units ({sp["field"]}, was {sp["from_sound"]})')
+    buf[end_of_sounds:end_of_sounds] = new_recs
+    struct.pack_into('<h', buf, ns_off, ns + len(specs))
+    return bytes(buf)

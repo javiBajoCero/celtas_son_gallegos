@@ -43,10 +43,10 @@ def find_game():
         return None
 
 
-def patch(raw, changes, log):
+def patch(raw, changes, log, sound_specs=()):
     """changes: {unit_id: new_slp} or {unit_id: {"slp":..., "frames":..., "sequence":...}}.
-    frames/sequence are optional: e.g. frames=2 + sequence=6 gives every wall direction two
-    variants that the game picks at random (the same trick houses use for their 3 looks)."""
+    frames/sequence are optional: e.g. sequence=6 with several frames makes the game pick a random
+    look (houses). Walls do NOT support this: their frames are the wall directions."""
     opts = {u: (v if isinstance(v, dict) else {'slp': v}) for u, v in changes.items()}
     changes = {u: int(o.get('slp', 0)) for u, o in opts.items()}
     _s, gr, _e, head = dat57.read_head(raw)
@@ -105,6 +105,7 @@ def patch(raw, changes, log):
         next_id += 1
         return clones[key]
 
+    stack = []
     def composite(src, spec):
         """spec: replace {old slp: new slp}, drop [slps], self_to_delta bool."""
         g = gr[src]
@@ -123,6 +124,9 @@ def patch(raw, changes, log):
             if gid not in gr:
                 deltas.append((gid, t)); continue
             sub = gr[gid]
+            if sub['deltas'] and gid != src and gid not in stack and len(stack) < 4:   # piece made of pieces
+                stack.append(src); nid = composite(gid, spec); stack.pop()
+                deltas.append((nid, t)); continue
             if sub['slp'] in drop:
                 continue
             if sub['slp'] in rep:
@@ -191,6 +195,47 @@ def patch(raw, changes, log):
         if 'create_id' in o:
             struct.pack_into('<H', buf, u['_start'] + 7, int(o['create_id']))
 
+    # graphics that play a sound (e.g. burning buildings' fire): Celt units get copies that play
+    # the Celt-only sound added later by sound_patch.add_celt_sounds (ids = old sound count + index)
+    n_sounds = max(_s) + 1 if _s else 0
+    def resound(gid, old, new, depth=0):
+        nonlocal next_id
+        key = ('snd', gid, new)
+        if key in clones:
+            return clones[key]
+        g = gr[gid]
+        subs = []
+        for i, t in enumerate(g['deltas']):
+            d = t[0]
+            nd = resound(d, old, new, depth + 1) if (d in gr and d != gid and depth < 4) else d
+            subs.append(nd)
+        if g.get('sound') != old and subs == [t[0] for t in g['deltas']]:
+            clones[key] = gid
+            return gid
+        rec = bytearray(buf[g['_start']:g['_end']])
+        struct.pack_into('<h', rec, g['id_off'] - g['_start'], next_id)
+        if g.get('sound') == old:
+            struct.pack_into('<h', rec, 54, new)
+        for i, nd in enumerate(subs):
+            struct.pack_into('<h', rec, g['deltas_off'] - g['_start'] + 16 * i, nd)
+        clones[key] = next_id
+        new_records.append(bytes(rec))
+        next_id += 1
+        return clones[key]
+    for k, sp in enumerate(sound_specs):
+        if sp.get('field') != 'damage_graphics':
+            continue
+        new_sid = n_sounds + k
+        hit = 0
+        for uid, u in civ['units'].items():
+            for dg in u.get('damage_graphics', []):
+                off, gid = dg[0], dg[1]
+                if gid in gr:
+                    ng_ = resound(gid, sp['from_sound'], new_sid)
+                    if ng_ != gid:
+                        struct.pack_into('<h', buf, off, ng_); hit += 1
+        log(f'   {hit} Celt damage/fire graphics now play sound {new_sid} (was {sp["from_sound"]})')
+
     n_new = len(new_records)
     ng = head['ng']
     p_end = head['ptrs_off'] + 4 * ng
@@ -226,6 +271,10 @@ def main():
     keys = ('slp', 'frames', 'sequence', 'walking_slp', 'dying_slp', 'name_id', 'create_id', 'delta_slp', 'composite')
     changes = {int(k): {kk: vv for kk, vv in v.items() if kk in keys}
                for k, v in list(cfg['buildings'].items()) + list(cfg.get('units', {}).items())}
+    for o in changes.values():          # "@name" = a shared spec defined at the top level of the json
+        for slot, sp in o.get('composite', {}).items():
+            if isinstance(sp, str) and sp.startswith('@'):
+                o['composite'][slot] = cfg[sp[1:]]
     game = find_game()
     if not game or not os.path.isdir(game):
         raise SystemExit('Game folder not found. Run:  python celt_patch.py "path\\to\\Age2HD"')
@@ -242,13 +291,16 @@ def main():
         raw = zlib.decompress(open(src, 'rb').read(), -15)
         if raw.find(b'CMRKT') != -1 and src != backup:
             raise SystemExit(f'{src} already looks patched. Restore the original game files first.')
-        out = patch(raw, changes, print)
+        out = patch(raw, changes, print, cfg.get('sounds', []))
         if cfg.get('vigo', {}).get('enabled'):
             import vigo_tech
             out = vigo_tech.add_vigo(out, raw, cfg['vigo'], print)
         if cfg.get('voices'):
             import sound_patch
             out = sound_patch.add_voices(out, cfg['voices'], print)
+        if cfg.get('sounds'):
+            import sound_patch
+            out = sound_patch.add_celt_sounds(out, cfg['sounds'], print)
         co = zlib.compressobj(9, zlib.DEFLATED, -15)
         data = co.compress(out) + co.flush()
         with open(os.path.join(OUT_DIR, name), 'wb') as f:

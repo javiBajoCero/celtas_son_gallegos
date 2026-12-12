@@ -37,18 +37,34 @@
       "slp": 30013
     },
     "117": {
-      "name": "Stone Wall (Lugo walls, some with a cow)",
+      "name": "Stone Wall -> Muralla de Lugo: layered slate, a round cubo on every segment, flat top; corner/end towers with grass and a rubia gallega cow",
       "copied_from": 2101,
-      "slp": 30021,
-      "frames": 2,
-      "sequence": 6
+      "composite": {
+        "standing": {
+          "replace": {
+            "2101": 30021
+          },
+          "drop": [
+            2093
+          ],
+          "self_to_delta": true
+        }
+      }
     },
     "155": {
-      "name": "Fortified Wall (Lugo walls, some with a cow)",
+      "name": "Fortified Wall -> Muralla de Lugo (taller); corner/end towers with a cow wearing a boina",
       "copied_from": 2113,
-      "slp": 30022,
-      "frames": 2,
-      "sequence": 6
+      "composite": {
+        "standing": {
+          "replace": {
+            "2113": 30022
+          },
+          "drop": [
+            2105
+          ],
+          "self_to_delta": true
+        }
+      }
     },
     "12": {
       "name": "Barracks (Dark Age) - Guardia Civil",
@@ -226,6 +242,198 @@
           "self_to_delta": true
         }
       }
+    },
+    "63": {
+      "name": "Gate -> Lugo gate: round slate cubos (no flags) and a slate arch",
+      "composite": {
+        "standing": "@gate_spec"
+      }
+    },
+    "64": {
+      "name": "Gate -> Lugo gate: round slate cubos (no flags) and a slate arch",
+      "composite": {
+        "standing": "@gate_spec"
+      }
+    },
+    "67": {
+      "name": "Gate -> Lugo gate: round slate cubos (no flags) and a slate arch",
+      "composite": {
+        "standing": "@gate_spec"
+      }
+    },
+    "78": {
+      "name": "Gate -> Lugo gate: round slate cubos (no flags) and a slate arch",
+      "composite": {
+        "standing": "@gate_spec"
+      }
+    },
+    "80": {
+      "name": "Gate -> Lugo gate: round slate cubos (no flags) and a slate arch",
+      "composite": {
+        "standing": "@gate_spec"
+      }
+    },
+    "81": {
+      "name": "Gate -> Lugo gate: round slate cubos (no flags) and a slate arch",
+      "composite": {
+        "standing": "@gate_spec"
+      }
+    },
+    "85": {
+      "name": "Gate -> Lugo gate: round slate cubos (no flags) and a slate arch",
+      "composite": {
+        "standing": "@gate_spec"
+      }
+    },
+    "88": {
+      "name": "Gate -> Lugo gate: round slate cubos (no flags) and a slate arch",
+      "composite": {
+        "standing": "@gate_spec"
+      }
+    },
+    "90": {
+      "name": "Gate -> Lugo gate: round slate cubos (no flags) and a slate arch",
+      "composite": {
+        "standing": "@gate_spec"
+      }
+    },
+    "91": {
+      "name": "Gate -> Lugo gate: round slate cubos (no flags) and a slate arch",
+      "composite": {
+        "standing": "@gate_spec"
+      }
+    },
+    "92": {
+      "name": "Gate -> Lugo gate: round slate cubos (no flags) and a slate arch",
+      "composite": {
+        "standing": "@gate_spec"
+      }
+    },
+    "95": {
+      "name": "Gate -> Lugo gate: round slate cubos (no flags) and a slate arch",
+      "composite": {
+        "standing": "@gate_spec"
+      }
+    },
+    "487": {
+      "name": "Gate -> Lugo gate: round slate cubos (no flags) and a slate arch",
+      "composite": {
+        "standing": "@gate_spec"
+      }
+    },
+    "488": {
+      "name": "Gate -> Lugo gate: round slate cubos (no flags) and a slate arch",
+      "composite": {
+        "standing": "@gate_spec"
+      }
+    },
+    "490": {
+      "name": "Gate -> Lugo gate: round slate cubos (no flags) and a slate arch",
+      "composite": {
+        "standing": "@gate_spec"
+      }
+    },
+    "491": {
+      "name": "Gate -> Lugo gate: round slate cubos (no flags) and a slate arch",
+      "composite": {
+        "standing": "@gate_spec"
+      }
+    },
+    "659": {
+      "name": "Gate -> Lugo gate: round slate cubos (no flags) and a slate arch",
+      "composite": {
+        "standing": "@gate_spec"
+      }
+    },
+    "660": {
+      "name": "Gate -> Lugo gate: round slate cubos (no flags) and a slate arch",
+      "composite": {
+        "standing": "@gate_spec"
+      }
+    },
+    "661": {
+      "name": "Gate -> Lugo gate: round slate cubos (no flags) and a slate arch",
+      "composite": {
+        "standing": "@gate_spec"
+      }
+    },
+    "662": {
+      "name": "Gate -> Lugo gate: round slate cubos (no flags) and a slate arch",
+      "composite": {
+        "standing": "@gate_spec"
+      }
+    },
+    "663": {
+      "name": "Gate -> Lugo gate: round slate cubos (no flags) and a slate arch",
+      "composite": {
+        "standing": "@gate_spec"
+      }
+    },
+    "664": {
+      "name": "Gate -> Lugo gate: round slate cubos (no flags) and a slate arch",
+      "composite": {
+        "standing": "@gate_spec"
+      }
+    },
+    "665": {
+      "name": "Gate -> Lugo gate: round slate cubos (no flags) and a slate arch",
+      "composite": {
+        "standing": "@gate_spec"
+      }
+    },
+    "666": {
+      "name": "Gate -> Lugo gate: round slate cubos (no flags) and a slate arch",
+      "composite": {
+        "standing": "@gate_spec"
+      }
+    },
+    "667": {
+      "name": "Gate -> Lugo gate: round slate cubos (no flags) and a slate arch",
+      "composite": {
+        "standing": "@gate_spec"
+      }
+    },
+    "668": {
+      "name": "Gate -> Lugo gate: round slate cubos (no flags) and a slate arch",
+      "composite": {
+        "standing": "@gate_spec"
+      }
+    },
+    "669": {
+      "name": "Gate -> Lugo gate: round slate cubos (no flags) and a slate arch",
+      "composite": {
+        "standing": "@gate_spec"
+      }
+    },
+    "670": {
+      "name": "Gate -> Lugo gate: round slate cubos (no flags) and a slate arch",
+      "composite": {
+        "standing": "@gate_spec"
+      }
+    },
+    "671": {
+      "name": "Gate -> Lugo gate: round slate cubos (no flags) and a slate arch",
+      "composite": {
+        "standing": "@gate_spec"
+      }
+    },
+    "672": {
+      "name": "Gate -> Lugo gate: round slate cubos (no flags) and a slate arch",
+      "composite": {
+        "standing": "@gate_spec"
+      }
+    },
+    "673": {
+      "name": "Gate -> Lugo gate: round slate cubos (no flags) and a slate arch",
+      "composite": {
+        "standing": "@gate_spec"
+      }
+    },
+    "674": {
+      "name": "Gate -> Lugo gate: round slate cubos (no flags) and a slate arch",
+      "composite": {
+        "standing": "@gate_spec"
+      }
     }
   },
   "_wonder": "The Celt Wonder sprite 3538.slp is used only by the Celts, so it is edited directly (no patch needed).",
@@ -378,5 +586,84 @@
       "chance": 20,
       "civ": 13
     }
-  ]
+  ],
+  "sounds": [
+    {
+      "_note": "Javi's custom gate-opening sound, Celt gates only (other civs keep gateo.wav)",
+      "from_sound": 328,
+      "field": "attack_sound",
+      "file": "porta.wav",
+      "resource_id": 30002,
+      "civ_name": "Celts"
+    },
+    {
+      "_note": "Javi's custom fire sounds for burning Celt buildings and ships only (other civs keep the normal fire)",
+      "from_sound": 324,
+      "field": "damage_graphics",
+      "civ_name": "Celts",
+      "items": [
+        {
+          "file": "fuego.wav",
+          "resource_id": 30003,
+          "chance": 33
+        },
+        {
+          "file": "fuego1.wav",
+          "resource_id": 30004,
+          "chance": 33
+        },
+        {
+          "file": "fuego2.wav",
+          "resource_id": 30005,
+          "chance": 34
+        }
+      ]
+    }
+  ],
+  "gate_spec": {
+    "replace": {
+      "2394": 30131,
+      "2406": 30132,
+      "1929": 30141,
+      "2358": 30142,
+      "2430": 30143,
+      "2466": 30144,
+      "4002": 30145,
+      "4026": 30146,
+      "4090": 30147,
+      "4114": 30148,
+      "1941": 30151,
+      "2370": 30152,
+      "2442": 30153,
+      "2478": 30154,
+      "4014": 30155,
+      "4038": 30156,
+      "4102": 30157,
+      "4126": 30158
+    },
+    "drop": [
+      4522,
+      4523,
+      2386,
+      2398,
+      1921,
+      1933,
+      2422,
+      2434,
+      3994,
+      4006,
+      4082,
+      4094,
+      2350,
+      2362,
+      2458,
+      2470,
+      4018,
+      4030,
+      4106,
+      4118
+    ],
+    "self_to_delta": true,
+    "_note": "towers -> slate cubos, arches -> Lugo granite gateway; flags and the old square shadows dropped (the new sprites carry their own shadows)"
+  }
 }

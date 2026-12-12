@@ -31,7 +31,7 @@ def read_unit(r):
         u['walking_off']=r.p; u['walking']=r.u('2h'); r.u('f'); r.u('b'); r.u('h'); r.u('b'); r.u('f'); r.u('b'); r.u('5f')
     if t>=40:
         r.u('h'); r.u('f'); u['work_rate_off']=r.p; u['work_rate']=r.u('f'); r.u('2h'); r.u('b')
-        u['attack_sound']=r.u('h'); u['move_sound']=r.u('h'); r.u('b')
+        u['attack_sound_off']=r.p; u['attack_sound']=r.u('h'); u['move_sound']=r.u('h'); r.u('b')
     if t>=50:
         r.u('h'); n=r.u('H'); r.u(f'{2*n}h') if n else None; n=r.u('H'); r.u(f'{2*n}h') if n else None
         r.u('h'); r.u('3f'); r.u('h'); r.u('h'); r.u('b'); r.u('h'); r.u('3f'); r.u('b'); r.u('2f')
