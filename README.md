@@ -55,7 +55,7 @@ player-1 blue shades become player colour.
 | Fishing Ship → **Percebeiro** | Motor boat without sail, two percebeiros in wetsuits and orange vests with their scrapers, cargo full of percebes, player-colour flag. Renamed *Percebeiro* (Spanish and English texts) | `30041.slp` |
 | King → **Feijoo** | Renamed *Feijoo*, 1.5x bigger, dark suit, white shirt, tie in player colour, grey hair and glasses (all animations) | `30061`–`30064.slp` |
 | Castle | Sede del PP de Galicia: big "PP DE GALICIA" plaque, "SEDE" plaque and a white/blue flag on the tower | `30071.slp` |
-| Town Center (all ages) | Vigo Christmas lights everywhere: bulbs on every eave and ridge, garlands across the roofs, light curtains hanging from the eaves, and the giant Vigo Christmas tree with a star | `30081`–`30115.slp` (all 3 annex pieces per age) |
+| Town Center → research **Vigo en Navidad** | New Celt-only technology at the Town Center (Feudal Age, 400 gold, 45 s). It switches on Vigo's Christmas lights (bulbs on every eave and ridge, garlands, light curtains and the giant tree) and gives commerce +20%: Trade Carts and Trade Cogs +20% speed, market fee -20%. The lights stay on after aging up. | `30091`–`30115.slp`, `tools\vigo_tech.py` |
 | Stone / Fortified Wall | Walls of Lugo: dark slate, round towers (*cubos*), and a rubia gallega cow on some segments (random) | `30021` / `30022.slp` |
 
 Because most Celt buildings share their sprites with the Britons, French and Spanish, the new

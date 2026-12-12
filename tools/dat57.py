@@ -24,7 +24,7 @@ def read_unit(r):
         off=r.p; g=r.u('hbbb'); u['damage_graphics'].append((off,)+g)
     u['selection_sound']=r.u('h'); u['dying_sound']=r.u('h'); r.u('b'); r.u('b')
     u['name']=r.b(nl).split(b'\0')[0].decode('latin-1')
-    u['copy_id']=r.u('h'); u['base_id']=r.u('h')
+    u['copy_off']=r.p; u['copy_id']=r.u('h'); u['base_id']=r.u('h')
     t=u['type']
     if t==20 or t>=25: u['speed']=r.u('f')
     if t>=30:
@@ -35,7 +35,7 @@ def read_unit(r):
     if t>=50:
         r.u('h'); n=r.u('H'); r.u(f'{2*n}h') if n else None; n=r.u('H'); r.u(f'{2*n}h') if n else None
         r.u('h'); r.u('3f'); r.u('h'); r.u('h'); r.u('b'); r.u('h'); r.u('3f'); r.u('b'); r.u('2f')
-        u['attack_graphic']=r.u('h'); r.u('h'); r.u('h'); r.u('2f')
+        u['attack_off']=r.p; u['attack_graphic']=r.u('h'); r.u('h'); r.u('h'); r.u('2f')
     if t==60:
         r.u('5b'); r.u('f')
     if t>=70:
@@ -100,3 +100,111 @@ def read_head(d):
         graphics[g['id']]=g
     head={'ng_off':ng_off,'ng':ng,'ptrs_off':ptrs_off,'graphics_end':r.p}
     return sounds, graphics, r.p, head
+
+def read_research(r):
+    t={'_start':r.p}
+    t['req']=list(r.u('6h')); t['costs']=[r.u('hhb') for _ in range(3)]
+    t['req_count']=r.u('h'); t['civ']=r.u('h'); t['full_tech']=r.u('h'); t['location']=r.u('h')
+    t['lang_name']=r.u('H'); t['lang_desc']=r.u('H'); t['time']=r.u('h'); t['effect']=r.u('h')
+    t['type']=r.u('h'); t['icon']=r.u('h'); t['button']=r.u('b'); t['lang_help']=r.u('i'); t['lang_tree']=r.u('i')
+    t['hotkey']=r.u('i'); nl=r.u('H'); t['name']=r.b(nl).split(b'\0')[0].decode('latin-1')
+    t['_end']=r.p
+    return t
+
+def read_researches(d, p):
+    r=R(d,p); n=r.u('H'); return [read_research(r) for _ in range(n)], r.p
+
+def _valid_effect_at(d, pos):
+    if pos < 0: return None
+    nm = d[pos:pos+31].split(b'\0')[0]
+    if not all(32 <= c < 127 for c in nm): return None
+    cnt = struct.unpack_from('<h', d, pos+31)[0]
+    return cnt if 0 <= cnt <= 600 else None
+
+def _clean_name(d, p):
+    raw = d[p:p+31]; nm = raw.split(b'\0')[0]
+    return len(nm) < 31 and all(c >= 32 for c in nm)
+
+def find_effects(d, anchor, anchor_index, lo=0):
+    """Brute force: find the effect-list start q so that parsing anchor_index effects forward from q
+    lands exactly on anchor (and the count before q is larger than anchor_index)."""
+    unpack = struct.unpack_from
+    for q in range(anchor - 33 * anchor_index, max(lo, anchor - 33 * anchor_index - 11 * 600 * anchor_index), -1):
+        total = unpack('<h', d, q - 2)[0]
+        if total <= anchor_index or total > 5000:
+            continue
+        p = q; ok = True
+        for i in range(anchor_index):
+            n = unpack('<h', d, p + 31)[0]
+            if n < 0 or n > 600:
+                ok = False; break
+            p += 33 + 11 * n
+            if p > anchor:
+                ok = False; break
+        if ok and p == anchor:
+            first = q; break
+    else:
+        raise ValueError('effects list not found')
+    total = unpack('<h', d, first - 2)[0]
+    effects = []; r = R(d, first)
+    for i in range(total):
+        e = {'_start': r.p, 'name': r.b(31).split(b'\0')[0].decode('latin-1')}
+        n = r.u('h'); e['cmds'] = [r.u('bhhhf') for _ in range(n)]; e['_end'] = r.p
+        effects.append(e)
+    return first - 2, effects, r.p
+
+def locate_effects(d, lo, hi, n_units):
+    """Find the effect list between lo and hi. HD 5.7 layout: int32 count, then count effects
+    (name[31], int16 n, n * 11-byte commands), immediately followed by the unit-header count
+    (int32 == number of unit slots). Returns (count_offset, effects, end_offset)."""
+    unpack = struct.unpack_from
+    target = struct.pack('<i', n_units)
+    for q in range(lo, hi):
+        total = unpack('<i', d, q)[0]
+        if total < 100 or total > 5000:
+            continue
+        p = q + 4; ok = True
+        for i in range(total):
+            if p + 33 > hi: ok = False; break
+            n = unpack('<h', d, p + 31)[0]
+            if n < 0 or n > 5000: ok = False; break
+            p += 33 + 11 * n
+        if ok and d[p:p+4] == target:
+            effects = []; r = R(d, q + 4)
+            for i in range(total):
+                e = {'_start': r.p, 'name': r.b(31).split(b'\0')[0].decode('latin-1')}
+                n = r.u('h'); e['cmds'] = [list(r.u('bhhhf')) for _ in range(n)]; e['_end'] = r.p
+                effects.append(e)
+            return q, effects, r.p
+    raise ValueError('effects list not found')
+
+def effects_of(d, head):
+    gaia = d.find(b'Gaia\x00', head['graphics_end'])
+    civs, _ = read_civs(d, gaia)
+    nslots = max(max(c['units']) for c in civs) + 1
+    return locate_effects(d, head['graphics_end'], gaia, nslots)
+
+TASK_SIZE = 59   # HD 5.7 / TC task record
+
+def read_unit_headers(d, p):
+    """int32 count, then per unit: int8 exists [, int16 task count, tasks]. Returns (list of (start,end,exists), end)."""
+    n = struct.unpack_from('<i', d, p)[0]; q = p + 4; out = []
+    for i in range(n):
+        st = q; ex = d[q]; q += 1
+        if ex:
+            nt = struct.unpack_from('<h', d, q)[0]; q += 2 + TASK_SIZE * nt
+        out.append((st, q, ex))
+    return out, q
+
+def layout(d):
+    """Offsets of every section we edit."""
+    s, gr, _, head = read_head(d)
+    eff_off, effects, eff_end = effects_of(d, head)
+    headers, hdr_end = read_unit_headers(d, eff_end)
+    gaia = d.find(b'Gaia\x00', head['graphics_end'])
+    civ_count_off = gaia - 3
+    civs, civ_end = read_civs(d, gaia)
+    researches, res_end = read_researches(d, civ_end)
+    return dict(head=head, gr=gr, eff_off=eff_off, effects=effects, eff_end=eff_end, headers=headers,
+                hdr_end=hdr_end, civ_count_off=civ_count_off, civs=civs, civ_end=civ_end,
+                researches=researches, res_end=res_end)

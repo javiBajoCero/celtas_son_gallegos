@@ -111,17 +111,27 @@
     "619": {
       "name": "Town Center Dark - piece B",
       "copied_from": 3595,
-      "slp": 30082,
-      "delta_slp": {
-        "4611": 30083
+      "composite": {
+        "standing": {
+          "replace": {
+            "3595": 30082,
+            "4611": 30083
+          },
+          "self_to_delta": true
+        }
       }
     },
     "620": {
       "name": "Town Center Dark - piece C (roof wings)",
       "copied_from": 3594,
-      "slp": 30084,
-      "delta_slp": {
-        "4610": 30085
+      "composite": {
+        "standing": {
+          "replace": {
+            "3594": 30084,
+            "4610": 30085
+          },
+          "self_to_delta": true
+        }
       }
     },
     "614": {
@@ -132,17 +142,27 @@
     "615": {
       "name": "Town Center Feudal - piece B",
       "copied_from": 3604,
-      "slp": 30092,
-      "delta_slp": {
-        "4620": 30093
+      "composite": {
+        "standing": {
+          "replace": {
+            "3604": 30092,
+            "4620": 30093
+          },
+          "self_to_delta": true
+        }
       }
     },
     "616": {
       "name": "Town Center Feudal - piece C (roof wings)",
       "copied_from": 3600,
-      "slp": 30094,
-      "delta_slp": {
-        "4616": 30095
+      "composite": {
+        "standing": {
+          "replace": {
+            "3600": 30094,
+            "4616": 30095
+          },
+          "self_to_delta": true
+        }
       }
     },
     "481": {
@@ -153,17 +173,27 @@
     "482": {
       "name": "Town Center Castle - piece B",
       "copied_from": 3616,
-      "slp": 30102,
-      "delta_slp": {
-        "4632": 30103
+      "composite": {
+        "standing": {
+          "replace": {
+            "3616": 30102,
+            "4632": 30103
+          },
+          "self_to_delta": true
+        }
       }
     },
     "483": {
       "name": "Town Center Castle - piece C (roof wings)",
       "copied_from": 3612,
-      "slp": 30104,
-      "delta_slp": {
-        "4628": 30105
+      "composite": {
+        "standing": {
+          "replace": {
+            "3612": 30104,
+            "4628": 30105
+          },
+          "self_to_delta": true
+        }
       }
     },
     "611": {
@@ -174,17 +204,27 @@
     "612": {
       "name": "Town Center Imperial - piece B",
       "copied_from": 3472,
-      "slp": 30112,
-      "delta_slp": {
-        "4644": 30113
+      "composite": {
+        "standing": {
+          "replace": {
+            "3472": 30112,
+            "4644": 30113
+          },
+          "self_to_delta": true
+        }
       }
     },
     "613": {
       "name": "Town Center Imperial - piece C (roof wings)",
       "copied_from": 3468,
-      "slp": 30114,
-      "delta_slp": {
-        "4640": 30115
+      "composite": {
+        "standing": {
+          "replace": {
+            "3468": 30114,
+            "4640": 30115
+          },
+          "self_to_delta": true
+        }
       }
     }
   },
@@ -196,24 +236,129 @@
       "copied_from": 444,
       "slp": 30041,
       "walking_slp": 30041,
-      "name_id": 42042,
-      "create_id": 42043
+      "name_id": 9019,
+      "create_id": 9020
     },
     "434": {
-      "name": "King -> Feijoo: suit, glasses, grey hair, player-colour tie, 1.5x bigger",
+      "name": "King -> Feijoo: slim, suit, glasses, grey hair, player-colour tie, 1.5x",
       "copied_from": 1767,
       "slp": 30061,
       "walking_slp": 30062,
       "dying_slp": 30063,
-      "name_id": 42044
+      "name_id": 9021
     },
     "435": {
       "name": "King corpse (1.5x bigger)",
       "copied_from": 1768,
       "slp": 30064
+    },
+    "529": {
+      "name": "Fire Ship -> Narcolancha (dark speedboat, mountain of white bales, no sails)",
+      "copied_from": 4255,
+      "composite": {
+        "standing": {
+          "replace": {
+            "4255": 30121
+          },
+          "drop": [
+            4308,
+            4312,
+            4316,
+            4320,
+            4324,
+            4328
+          ]
+        },
+        "walking": {
+          "replace": {
+            "4255": 30121
+          },
+          "drop": [
+            4308,
+            4312,
+            4316,
+            4320,
+            4324,
+            4328
+          ]
+        },
+        "attack": {
+          "replace": {
+            "4255": 30121
+          },
+          "drop": [
+            4308,
+            4312,
+            4316,
+            4320,
+            4324,
+            4328
+          ]
+        }
+      },
+      "name_id": 9022,
+      "create_id": 9023
+    },
+    "532": {
+      "name": "Fast Fire Ship -> Narcolancha rápida (dark speedboat, mountain of white bales, no sails)",
+      "copied_from": 4268,
+      "composite": {
+        "standing": {
+          "replace": {
+            "4268": 30122
+          },
+          "drop": [
+            4308,
+            4312,
+            4316,
+            4320,
+            4324,
+            4328
+          ]
+        },
+        "walking": {
+          "replace": {
+            "4268": 30122
+          },
+          "drop": [
+            4308,
+            4312,
+            4316,
+            4320,
+            4324,
+            4328
+          ]
+        },
+        "attack": {
+          "replace": {
+            "4268": 30122
+          },
+          "drop": [
+            4308,
+            4312,
+            4316,
+            4320,
+            4324,
+            4328
+          ]
+        }
+      },
+      "name_id": 9024,
+      "create_id": 9025
     }
   },
   "_units": "'units' work like 'buildings'; walking_slp also replaces the moving graphic; name_id/create_id point to texts in celt_strings.json.",
   "_docks": "Docks are made of pieces (shadow, building, animated water). delta_slp swaps only the building piece.",
-  "_town_center": "Town Center = 3 annex units per age (A, B, C). Vigo Christmas lights on all of them + giant tree on A."
+  "_town_center": "Town Center = 3 annex units per age (A, B, C). Vigo Christmas lights on all of them + giant tree on A.",
+  "vigo": {
+    "enabled": true,
+    "_help": "Celt-only Town Center research 'Vigo en Navidad': lights on the Town Center + commerce +20% (trade units +20% speed, market fee x0.8). Lights stay on after aging up.",
+    "name_id": 9026,
+    "desc_id": 9027,
+    "gold": 400,
+    "time": 45,
+    "requires_age": 101,
+    "button": 9,
+    "icon": 118
+  }
 }

@@ -81,6 +81,57 @@ def patch(raw, changes, log):
             next_id += 1
         return clones[key]
 
+    def build(src, slp=None, deltas=None, tag=None):
+        """New graphic record copied from graphic src, optionally with another sprite and/or
+        a rebuilt delta list [(graphic id, delta template tuple)]."""
+        nonlocal next_id
+        key = ('build', src, slp, tuple(d[0] for d in deltas) if deltas is not None else None, tag)
+        if key in clones:
+            return clones[key]
+        g = gr[src]
+        rec = bytearray(raw[g['_start']:g['_end']])
+        rec[0:21] = ('C' + g['name'])[:20].encode('latin-1').ljust(21, b'\0')
+        if slp is not None:
+            struct.pack_into('<i', rec, g['slp_off'] - g['_start'], slp)
+        struct.pack_into('<h', rec, g['id_off'] - g['_start'], next_id)
+        if deltas is not None:
+            d0 = g['deltas_off'] - g['_start']
+            head, tail = rec[:d0], rec[d0 + 16 * len(g['deltas']):]
+            struct.pack_into('<h', head, 52, len(deltas))           # delta count
+            body = b''.join(struct.pack('<hhihhhh', gid, 0, 0, t[3], t[4], t[5], 0) for gid, t in deltas)
+            rec = head + body + tail
+        clones[key] = next_id
+        new_records.append(bytes(rec))
+        next_id += 1
+        return clones[key]
+
+    def composite(src, spec):
+        """spec: replace {old slp: new slp}, drop [slps], self_to_delta bool."""
+        g = gr[src]
+        rep = {int(k): int(v) for k, v in spec.get('replace', {}).items()}
+        drop = set(int(x) for x in spec.get('drop', []))
+        deltas = []
+        for t in g['deltas']:
+            gid = t[0]
+            if gid == -1:
+                if spec.get('self_to_delta'):
+                    own = rep.get(g['slp'], g['slp'])
+                    deltas.append((build(src, slp=own, deltas=[], tag='self'), t))
+                else:
+                    deltas.append((-1, t))
+                continue
+            if gid not in gr:
+                deltas.append((gid, t)); continue
+            sub = gr[gid]
+            if sub['slp'] in drop:
+                continue
+            if sub['slp'] in rep:
+                deltas.append((build(gid, slp=rep[sub['slp']]), t))
+            else:
+                deltas.append((gid, t))
+        own = -1 if spec.get('self_to_delta') else rep.get(g['slp'], None)
+        return build(src, slp=own, deltas=deltas, tag='parent')
+
     for uid, new_slp in changes.items():
         u = civ['units'].get(uid)
         if u is None:
@@ -88,7 +139,7 @@ def patch(raw, changes, log):
             continue
         o = opts[uid]
         src = u['standing'][0]
-        if src in gr and new_slp > 0 and 'delta_slp' not in o:
+        if src in gr and new_slp > 0 and 'delta_slp' not in o and 'standing' not in o.get('composite', {}):
             struct.pack_into('<h', buf, u['standing_off'], clone(uid, src, new_slp))
             log(f'   Celt unit {uid} {u["name"]}: standing graphic {src} -> {clones[(src, new_slp)]}')
         if 'delta_slp' in o and src in gr:
@@ -120,6 +171,20 @@ def patch(raw, changes, log):
             dg = u['dying']
             struct.pack_into('<h', buf, u['standing_off'] + 4, clone(uid, dg, int(o['dying_slp'])))
             log(f'   Celt unit {uid} {u["name"]}: dying graphic {dg} -> {clones[(dg, int(o["dying_slp"]))]}')
+        for slot, spec in o.get('composite', {}).items():
+            if slot == 'standing':
+                off, gid = u['standing_off'], u['standing'][0]
+            elif slot == 'walking':
+                off, gid = u.get('walking_off'), u.get('walking', (-1,))[0]
+            elif slot == 'attack':
+                off, gid = u.get('attack_off'), u.get('attack_graphic', -1)
+            else:
+                continue
+            if off is None or gid not in gr:
+                continue
+            nid = composite(gid, spec)
+            struct.pack_into('<h', buf, off, nid)
+            log(f'   Celt unit {uid} {u["name"]}: {slot} graphic {gid} -> {nid} (rebuilt pieces)')
         if 'name_id' in o:      # language string ids (see celt_strings.json)
             struct.pack_into('<H', buf, u['_start'] + 5, int(o['name_id']))
             log(f'   Celt unit {uid}: name string {u["lang_name"]} -> {o["name_id"]}')
@@ -158,7 +223,7 @@ def patch(raw, changes, log):
 
 def main():
     cfg = json.load(open(CONFIG, encoding='utf-8'))
-    keys = ('slp', 'frames', 'sequence', 'walking_slp', 'dying_slp', 'name_id', 'create_id', 'delta_slp')
+    keys = ('slp', 'frames', 'sequence', 'walking_slp', 'dying_slp', 'name_id', 'create_id', 'delta_slp', 'composite')
     changes = {int(k): {kk: vv for kk, vv in v.items() if kk in keys}
                for k, v in list(cfg['buildings'].items()) + list(cfg.get('units', {}).items())}
     game = find_game()
@@ -178,6 +243,9 @@ def main():
         if raw.find(b'CMRKT') != -1 and src != backup:
             raise SystemExit(f'{src} already looks patched. Restore the original game files first.')
         out = patch(raw, changes, print)
+        if cfg.get('vigo', {}).get('enabled'):
+            import vigo_tech
+            out = vigo_tech.add_vigo(out, raw, cfg['vigo'], print)
         co = zlib.compressobj(9, zlib.DEFLATED, -15)
         data = co.compress(out) + co.flush()
         with open(os.path.join(OUT_DIR, name), 'wb') as f:
