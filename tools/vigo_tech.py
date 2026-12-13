@@ -49,9 +49,11 @@ def add_vigo(raw, orig_raw, cfg, log=print, civ_name='Celts'):
     ci = next(i for i, c in enumerate(civs) if c['name'] == civ_name)
     celt, celt0 = civs[ci], civs0[ci]
     nslots = len(L['headers'])
-    order = [u for k in 'FCI' for u in ANNEX[k]]
+    extra = [u for u in (463, 464, 465, 82) if u in cfg.get('lit_graphics', {})]   # houses + castle
+    order = [u for k in 'FCI' for u in ANNEX[k]] + extra
     new_id = {src: nslots + i for i, src in enumerate(order)}
     lit_graphic = {src: celt['units'][src]['standing'][0] for src in order}
+    lit_graphic.update({u: cfg['lit_graphics'][u] for u in extra})
     buf = bytearray(raw)
 
     # 1. Celt annexes go back to their ORIGINAL (unlit) graphics
@@ -100,10 +102,13 @@ def add_vigo(raw, orig_raw, cfg, log=print, civ_name='Celts'):
         (5, -1, 19, 5, 1.2),     # trade carts +20% speed
         (5, -1, 2, 5, 1.2),      # trade cogs  +20% speed
         (6, 78, -1, -1, 0.8),    # market trade fee x0.8
-    ])
+    ] + ([(3, 82, new_id[82], -1, 0.0)] if 82 in new_id else []))     # castle lights up
+    house_of = {'F': 463, 'C': 464, 'I': 465}
     for k in 'FCI':
-        eff_extra += effect_bytes(f'Vigo luces {k}',
-                                  [(3, b, new_id[s], -1, 0.0) for b, s in zip(BASE, ANNEX[k])])
+        cmds = [(3, b, new_id[s], -1, 0.0) for b, s in zip(BASE, ANNEX[k])]
+        if house_of[k] in new_id:
+            cmds.append((3, 70, new_id[house_of[k]], -1, 0.0))        # houses of this age light up
+        eff_extra += effect_bytes(f'Vigo luces {k}', cmds)
 
     # 5. researches
     n_res = len(L['researches'])
@@ -124,12 +129,12 @@ def add_vigo(raw, orig_raw, cfg, log=print, civ_name='Celts'):
            + bytes(buf[L['civ_count_off']:L['civ_count_off'] + 2]) + b''.join(civ_blobs)
            + struct.pack('<H', n_res + 4) + bytes(buf[L['civ_end'] + 2:L['res_end']]) + res_extra
            + bytes(buf[L['res_end']:]))
-    log(f'   Vigo en Navidad: research {r_vigo}, effects {e_vigo}-{e_vigo + 3}, new units {nslots}-{nslots + 8}')
+    log(f'   Vigo en Navidad: research {r_vigo}, effects {e_vigo}-{e_vigo + 3}, new units {nslots}-{nslots + len(order) - 1} (TC pieces + {extra})')
 
     # 7. verify
     V = dat57.layout(out)
     assert len(V['effects']) == n_eff + 4 and len(V['researches']) == n_res + 4
-    assert len(V['headers']) == nslots + 9
+    assert len(V['headers']) == nslots + len(order)
     assert out[V['res_end']:] == raw[L['res_end']:], 'data after the researches changed'
     vc = V['civs'][ci]
     gr = V['gr']

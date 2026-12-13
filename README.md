@@ -41,14 +41,15 @@ After installing, start a new game with the **Celts** to see the changes.
 | Celt building | Change | Sprite |
 |---|---|---|
 | Market (Feudal / Castle / Imperial) | GADIS sign, empanadas, pulpo á feira plates, copper pulpo pot | `30001` / `30002` / `30003.slp` |
-| Wonder | Cathedral of Santiago: twin Obradoiro towers, scallop shell, baroque dome, golden granite | `3538.slp` (Celt-only sprite) |
+| Wonder | Orquesta Panorama night: the unfolded stage truck with a huge LED screen saying ORQUESTA PANORAMA, truss full of coloured spotlights, speaker stacks, the band on stage, the verbena crowd under strings of festival bulbs and the PANORAMA trucks parked behind | `30185.slp` |
+| Monastery (all ages) | Cathedral of Santiago: twin Obradoiro towers, scallop shell, baroque dome, golden granite (the old wonder art, scaled to the monastery size) | `30181.slp` |
 | House (all ages) | Hórreo next to the house | `30011` / `30012` / `30013.slp` |
 | Stone / Fortified Wall | Muralla de Lugo: flat-topped wall of layered grey-brown slate with a round *cubo* on every segment. The corner and end towers have grass on top with a rubia gallega cow grazing; on fortified walls the cow wears a black *boina* | `30021` / `30022.slp` |
 | Gates (all directions, open and closed, stone and fortified) | Lugo gate: a piece of the same slate wall with a round arch of slate voussoirs, wooden doors when closed and the open vault when open, between two slate *cubos* identical to the wall towers. No flags | `30131`–`30158.slp` |
-| Barracks (all ages) | Guardia Civil: "GUARDIA CIVIL" plaque, seized bales and a pile of white powder at the entrance | `30031` / `30032` / `30033.slp` |
+| Barracks (all ages) | Guardia Civil casa-cuartel: cream building with granite plinth and quoins, red tile hip roof, windows with player-colour shutters, green GUARDIA CIVIL sign over the door, Spanish flag, seized bales and white powder in the forecourt. Feudal adds a second floor, a sentry box and a guard with tricornio; Castle/Imperial add the white-and-green patrol car | `30031` / `30032` / `30033.slp` |
 | Dock (all ages) | Galician fishing port: big stacks of nasas (black mesh octopus traps with yellow and orange floats), blue crates full of sardines, octopuses hanging to dry on a line, and the Galician flag (white with the blue band) | `30051` / `30052` / `30053.slp` |
 | Castle | The normal castle with a party office at street level built into its front wall, like a shop in any Galician town: blue fascia saying POPULARES, white aluminium shop front, glass double door and campaign posters in the windows | `30071.slp` |
-| Town Center | Vigo's Christmas lights, after researching *Vigo en Navidad* (see below) | `30081`–`30115.slp` |
+| Town Center, houses and castle | Vigo's Christmas lights, after researching *Vigo en Navidad* (see below) | TC `30081`–`30115`, houses `30191`–`30193`, castle `30194.slp` |
 
 ### Units
 
@@ -69,8 +70,10 @@ After installing, start a new game with the **Celts** to see the changes.
 
 Researched at the Town Center (Feudal Age, 400 gold, 45 s), with its own Christmas-tree icon.
 
-- Switches on Vigo's Christmas lights on the Town Center: bulbs on every eave and ridge,
-  garlands, light curtains and the giant tree. The lights stay on after aging up.
+- Switches on Vigo's Christmas lights on the Town Center (bulbs on every eave and ridge, garlands,
+  light curtains and the giant tree), on every house (garlands, light curtains and a star on the
+  chimney) and on the castle (big garlands across the walls and the tower, star on top).
+  The lights stay on after aging up.
 - Commerce +20%: Trade Carts and Trade Cogs +20% speed, market fee -20%.
 
 Names and tooltips are in Spanish and English.

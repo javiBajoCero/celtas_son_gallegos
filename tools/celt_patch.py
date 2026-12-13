@@ -43,6 +43,8 @@ def find_game():
         return None
 
 
+LIT_GRAPHICS = {}      # unit id -> graphic id of its Vigo-lights version (filled by patch())
+
 def patch(raw, changes, log, sound_specs=()):
     """changes: {unit_id: new_slp} or {unit_id: {"slp":..., "frames":..., "sequence":...}}.
     frames/sequence are optional: e.g. sequence=6 with several frames makes the game pick a random
@@ -105,6 +107,7 @@ def patch(raw, changes, log, sound_specs=()):
         next_id += 1
         return clones[key]
 
+    civ0_standing = {uid: u['standing'][0] for uid, u in civ['units'].items()}
     stack = []
     def composite(src, spec):
         """spec: replace {old slp: new slp}, drop [slps], self_to_delta bool."""
@@ -212,6 +215,17 @@ def patch(raw, changes, log, sound_specs=()):
                 if str(res) in o['cost']:
                     struct.pack_into('<hhh', buf, u['costs_off'] + 6 * i, res, int(o['cost'][str(res)]), flag)
             log(f'   Celt unit {uid} {u["name"]}: cost {u["costs"]} -> {o["cost"]}')
+        if 'vigo_lit_slp' in o:          # extra graphic for the Vigo en Navidad lit version of this unit
+            src = u['standing'][0] if u['standing'][0] in gr else None
+            src = civ0_standing.get(uid, src)
+            if src in gr:
+                lit_slp = int(o['vigo_lit_slp'])
+                if gr[src]['deltas']:
+                    drop = o.get('composite', {}).get('standing', {}).get('drop', []) if isinstance(o.get('composite', {}).get('standing'), dict) else []
+                    LIT_GRAPHICS[uid] = composite(src, {'replace': {str(gr[src]['slp']): lit_slp}, 'drop': drop, 'self_to_delta': True})
+                else:
+                    LIT_GRAPHICS[uid] = clone(uid, src, lit_slp)
+                log(f'   Celt unit {uid}: Vigo-lights graphic {LIT_GRAPHICS[uid]} ({lit_slp}.slp)')
         if 'name_id' in o:      # language string ids (see celt_strings.json)
             struct.pack_into('<H', buf, u['_start'] + 5, int(o['name_id']))
             log(f'   Celt unit {uid}: name string {u["lang_name"]} -> {o["name_id"]}')
@@ -291,7 +305,7 @@ def patch(raw, changes, log, sound_specs=()):
 
 def main():
     cfg = json.load(open(CONFIG, encoding='utf-8'))
-    keys = ('slp', 'frames', 'sequence', 'walking_slp', 'dying_slp', 'attack_slp', 'hp', 'speed', 'attack', 'work_rate', 'cost', 'name_id', 'create_id', 'delta_slp', 'composite')
+    keys = ('slp', 'frames', 'sequence', 'walking_slp', 'dying_slp', 'attack_slp', 'hp', 'speed', 'attack', 'work_rate', 'cost', 'vigo_lit_slp', 'name_id', 'create_id', 'delta_slp', 'composite')
     changes = {int(k): {kk: vv for kk, vv in v.items() if kk in keys}
                for k, v in list(cfg['buildings'].items()) + list(cfg.get('units', {}).items())}
     for o in changes.values():          # "@name" = a shared spec defined at the top level of the json
@@ -317,7 +331,7 @@ def main():
         out = patch(raw, changes, print, cfg.get('sounds', []))
         if cfg.get('vigo', {}).get('enabled'):
             import vigo_tech
-            out = vigo_tech.add_vigo(out, raw, cfg['vigo'], print)
+            out = vigo_tech.add_vigo(out, raw, dict(cfg['vigo'], lit_graphics=dict(LIT_GRAPHICS)), print)
         if cfg.get('voices'):
             import sound_patch
             out = sound_patch.add_voices(out, cfg['voices'], print)

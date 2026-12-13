@@ -24,17 +24,20 @@
     "463": {
       "name": "House (Feudal)",
       "copied_from": 2235,
-      "slp": 30012
+      "slp": 30012,
+      "vigo_lit_slp": 30192
     },
     "464": {
       "name": "House (Castle)",
       "copied_from": 2247,
-      "slp": 30013
+      "slp": 30013,
+      "vigo_lit_slp": 30193
     },
     "465": {
       "name": "House (Imperial)",
       "copied_from": 2247,
-      "slp": 30013
+      "slp": 30013,
+      "vigo_lit_slp": 30193
     },
     "117": {
       "name": "Stone Wall -> Muralla de Lugo: layered slate, a round cubo on every segment, flat top; corner/end towers with grass and a rubia gallega cow",
@@ -117,7 +120,16 @@
     "82": {
       "name": "Castle -> normal castle with a street-level party office (POPULARES shop front) in its front wall",
       "copied_from": 305,
-      "slp": 30071
+      "composite": {
+        "standing": {
+          "replace": {
+            "305": 30071
+          },
+          "drop": [],
+          "self_to_delta": true
+        }
+      },
+      "vigo_lit_slp": 30194
     },
     "618": {
       "name": "Town Center Dark - piece A (centre + Vigo tree)",
@@ -434,9 +446,85 @@
       "composite": {
         "standing": "@gate_spec"
       }
+    },
+    "104": {
+      "name": "Monastery -> Catedral de Santiago (the old wonder art, scaled to 3x3)",
+      "copied_from": 281,
+      "composite": {
+        "standing": {
+          "replace": {
+            "281": 30181
+          },
+          "drop": [
+            273
+          ],
+          "self_to_delta": true
+        }
+      }
+    },
+    "30": {
+      "name": "Monastery -> Catedral de Santiago (the old wonder art, scaled to 3x3)",
+      "copied_from": 281,
+      "composite": {
+        "standing": {
+          "replace": {
+            "281": 30181
+          },
+          "drop": [
+            273
+          ],
+          "self_to_delta": true
+        }
+      }
+    },
+    "31": {
+      "name": "Monastery -> Catedral de Santiago (the old wonder art, scaled to 3x3)",
+      "copied_from": 281,
+      "composite": {
+        "standing": {
+          "replace": {
+            "281": 30181
+          },
+          "drop": [
+            273
+          ],
+          "self_to_delta": true
+        }
+      }
+    },
+    "32": {
+      "name": "Monastery -> Catedral de Santiago (the old wonder art, scaled to 3x3)",
+      "copied_from": 281,
+      "composite": {
+        "standing": {
+          "replace": {
+            "281": 30181
+          },
+          "drop": [
+            273
+          ],
+          "self_to_delta": true
+        }
+      }
+    },
+    "276": {
+      "name": "Wonder -> Orquesta Panorama: stage truck, LED screen, light rig, band, crowd, festival bulbs and the trucks",
+      "copied_from": 3538,
+      "composite": {
+        "standing": {
+          "replace": {
+            "3538": 30185
+          },
+          "drop": [
+            3512,
+            3525
+          ],
+          "self_to_delta": true
+        }
+      }
     }
   },
-  "_wonder": "The Celt Wonder sprite 3538.slp is used only by the Celts, so it is edited directly (no patch needed).",
+  "_wonder": "The Celt Wonder is now the Orquesta Panorama stage (30185.slp). The old Cathedral of Santiago art (3538.slp) became the monastery (30181.slp); 3538.slp is no longer needed in the mod.",
   "_walls": "Walls: frames=2 per direction (plain, with cow); sequence=6 = directional + random variant, like houses.",
   "units": {
     "13": {
