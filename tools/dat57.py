@@ -35,7 +35,7 @@ def read_unit(r):
     if t>=50:
         r.u('h'); n=r.u('H'); u['attacks_off']=r.p; u['attacks']=[r.u('2h') for _ in range(n)]
         n=r.u('H'); u['armours_off']=r.p; u['armours']=[r.u('2h') for _ in range(n)]
-        r.u('h'); r.u('3f'); r.u('h'); r.u('h'); r.u('b'); r.u('h'); r.u('3f'); r.u('b'); r.u('2f')
+        r.u('h'); r.u('3f'); u['projectile_off']=r.p; u['projectile']=r.u('h'); r.u('h'); r.u('b'); r.u('h'); r.u('3f'); r.u('b'); r.u('2f')
         u['attack_off']=r.p; u['attack_graphic']=r.u('h'); r.u('h'); r.u('h'); r.u('2f')
     if t==60:
         r.u('5b'); r.u('f')
