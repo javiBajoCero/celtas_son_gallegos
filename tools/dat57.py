@@ -48,7 +48,7 @@ def read_unit(r):
         u['construction_graphic']=r.u('h'); u['snow_graphic']=r.u('h'); r.u('b'); r.u('h'); r.u('b')
         u['stack_unit']=r.u('h'); r.u('h'); r.u('h'); u['tech']=r.u('h'); r.u('b')
         u['annexes']=[r.u('h2f') for _ in range(4)]; u['head_unit']=r.u('h'); u['transform_unit']=r.u('h')
-        r.u('h'); u['construction_sound']=r.u('h'); r.u('b'); r.u('2f'); r.u('h'); r.u('6b')
+        r.u('h'); u['construction_sound_off']=r.p; u['construction_sound']=r.u('h'); r.u('b'); r.u('2f'); r.u('h'); r.u('6b')
     u['_end']=r.p
     return u
 

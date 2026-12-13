@@ -829,6 +829,49 @@
         "0": 75
       },
       "work_rate": 1.075
+    },
+    "125": {
+      "name": "Monk -> Gaiteiro: traditional Galician piper (monteira hat, white shirt, black waistcoat, red faixa, breeches, white stockings) with the gaita, bag in player colour",
+      "copied_from": 774,
+      "slp": 30201,
+      "walking_slp": 30202,
+      "attack_slp": 30203,
+      "dying_slp": 30204,
+      "name_id": 9032,
+      "create_id": 9033
+    },
+    "286": {
+      "name": "Monk with relic -> Gaiteiro carrying the relic",
+      "copied_from": 3827,
+      "slp": 30206,
+      "walking_slp": 30207,
+      "attack_slp": 30203,
+      "dying_slp": 30204,
+      "name_id": 9034
+    },
+    "134": {
+      "name": "Monk corpse -> Gaiteiro lying with his gaita",
+      "copied_from": 775,
+      "slp": 30205
+    },
+    "42": {
+      "name": "Trebuchet (set up) -> with a pulpo chiringuito beside it (straw roof, pot of octopus, pulpeira, plates)",
+      "copied_from": 1244,
+      "slp": 30211,
+      "attack_slp": 30212,
+      "dying_slp": 30213
+    },
+    "371": {
+      "name": "Trebuchet projectile -> spinning octopus",
+      "copied_from": 3815,
+      "composite": {
+        "standing": {
+          "replace": {
+            "3815": 30215
+          },
+          "self_to_delta": true
+        }
+      }
     }
   },
   "_units": "'units' work like 'buildings'; walking_slp also replaces the moving graphic; name_id/create_id point to texts in celt_strings.json.",
@@ -936,6 +979,121 @@
           "file": "hurzos2.wav",
           "resource_id": 30007,
           "chance": 50
+        }
+      ]
+    },
+    {
+      "_note": "Gaiteiro when clicked (instead of the monk chant)",
+      "from_sound": 423,
+      "field": "selection_sound",
+      "units": [
+        125,
+        286
+      ],
+      "civ_name": "Celts",
+      "items": [
+        {
+          "file": "gaita.wav",
+          "resource_id": 30008,
+          "chance": 100
+        }
+      ]
+    },
+    {
+      "_note": "Gaiteiro when given an order",
+      "from_sound": 424,
+      "field": "move_sound",
+      "units": [
+        125,
+        286
+      ],
+      "civ_name": "Celts",
+      "items": [
+        {
+          "file": "gaita.wav",
+          "resource_id": 30008,
+          "chance": 100
+        }
+      ]
+    },
+    {
+      "_note": "Gaiteiro converting (instead of 'wololo')",
+      "from_sound": 424,
+      "field": "attack_sound",
+      "units": [
+        125,
+        286
+      ],
+      "civ_name": "Celts",
+      "items": [
+        {
+          "file": "gaita.wav",
+          "resource_id": 30008,
+          "chance": 100
+        }
+      ]
+    },
+    {
+      "_note": "Feijoo when clicked",
+      "from_sound": 480,
+      "field": "selection_sound",
+      "units": [
+        434
+      ],
+      "civ_name": "Celts",
+      "items": [
+        {
+          "file": "feijoo.wav",
+          "resource_id": 30009,
+          "chance": 100
+        }
+      ]
+    },
+    {
+      "_note": "Feijoo when given an order",
+      "from_sound": 479,
+      "field": "move_sound",
+      "units": [
+        434
+      ],
+      "civ_name": "Celts",
+      "items": [
+        {
+          "file": "feijoo.wav",
+          "resource_id": 30009,
+          "chance": 100
+        }
+      ]
+    },
+    {
+      "_note": "Orquesta Panorama wonder when clicked",
+      "from_sound": 383,
+      "field": "selection_sound",
+      "units": [
+        276
+      ],
+      "civ_name": "Celts",
+      "items": [
+        {
+          "file": "maravilla.wav",
+          "resource_id": 30010,
+          "chance": 100
+        }
+      ]
+    },
+    {
+      "_note": "Orquesta Panorama wonder when it is finished",
+      "from_sound": 383,
+      "field": "construction_sound",
+      "units": [
+        276
+      ],
+      "civ_name": "Celts",
+      "items": [
+        {
+          "file": "maravilla.wav",
+          "resource_id": 30010,
+          "chance": 100
         }
       ]
     }

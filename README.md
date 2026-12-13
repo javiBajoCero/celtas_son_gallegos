@@ -41,7 +41,7 @@ After installing, start a new game with the **Celts** to see the changes.
 | Celt building | Change | Sprite |
 |---|---|---|
 | Market (Feudal / Castle / Imperial) | GADIS sign, empanadas, pulpo á feira plates, copper pulpo pot | `30001` / `30002` / `30003.slp` |
-| Wonder | Orquesta Panorama night: the unfolded stage truck with a huge LED screen saying ORQUESTA PANORAMA, truss full of coloured spotlights, speaker stacks, the band on stage, the verbena crowd under strings of festival bulbs and the PANORAMA trucks parked behind | `30185.slp` |
+| Wonder | Orquesta Panorama night: the unfolded stage truck with a huge LED screen saying ORQUESTA PANORAMA, truss full of coloured spotlights, speaker stacks, the band on stage, the verbena crowd under strings of festival bulbs and the PANORAMA trucks parked behind Plays the "¡maravilla!" clip when clicked and when it is finished | `30185.slp`, `sounds\30010.wav` |
 | Monastery (all ages) | Cathedral of Santiago: twin Obradoiro towers, scallop shell, baroque dome, golden granite (the old wonder art, scaled to the monastery size) | `30181.slp` |
 | House (all ages) | Hórreo next to the house | `30011` / `30012` / `30013.slp` |
 | Stone / Fortified Wall | Muralla de Lugo: flat-topped wall of layered grey-brown slate with a round *cubo* on every segment. The corner and end towers have grass on top with a rubia gallega cow grazing; on fortified walls the cow wears a black *boina* | `30021` / `30022.slp` |
@@ -55,10 +55,12 @@ After installing, start a new game with the **Celts** to see the changes.
 
 | Celt unit | Change | Sprite |
 |---|---|---|
-| King → **Feijoo** | Brand-new figure (not the king redrawn): a man in a dark suit, white shirt and player-colour tie, grey hair, glasses and a big nose. Own standing, walking, dying and corpse animations in every direction | `30061`–`30064.slp` |
+| King → **Feijoo** | Brand-new figure (not the king redrawn): a man in a dark suit, white shirt and player-colour tie, grey hair, glasses and a big nose. Own standing, walking, dying and corpse animations in every direction. Speaks with his own voice line when clicked or ordered | `30061`–`30064.slp`, `sounds\30009.wav` |
 | Fishing Ship → **Percebeiros** | Motor boat without sail, two percebeiros in wetsuits and orange vests with their scrapers, cargo full of percebes, player-colour flag | `30041.slp` |
 | Fire Ship → **Planeadora** | Black semi-rigid speedboat (inflatable tubes with a player-colour stripe), deck crammed with white taped bales piled into a mountain, blue fuel drums at the bow, a pilot in a hoodie at the console and three big outboard engines | `30121.slp` |
 | Fast Fire Ship → **Planeadora de Arousa** | Longer and wider, an even bigger mountain of bales and four outboard engines | `30122.slp` |
+| Monk → **Gaiteiro** | Traditional Galician piper: monteira hat with red trim and pompoms, white shirt, black waistcoat, red faixa, black breeches, white stockings, and the gaita (bag in player colour, drone with red tassel, chanter in both hands). Plays while standing and walking, plays hard when converting, carries the relic in his arms. His own gaita sound replaces the monk chant and the 'wololo' (when clicked, ordered and converting) | `30201`–`30207.slp`, `sounds\30008.wav` |
+| Trebuchet | When set up, a pulpo chiringuito appears beside it: straw roof on four poles, counter in player colour, copper pot of octopus with steam, the pulpeira with her red headscarf and plates of pulpo á feira. It throws spinning octopuses instead of stones | `30211`–`30213`, `30215.slp` |
 | Woad Raider → **Hurzos** | Unique unit. A huge shirtless bruiser in player-colour shorts with a gold chain and a HURZOS tattoo on his right arm; fights with his fists. Costs 120 food and only 5 gold (normally 65 food, 25 gold). Very slow (speed 0.55, slower than a villager) but very strong: 170 HP / 26 attack, 10 against buildings. Speaks with his own two voice lines when clicked or ordered | `30161`–`30165.slp`, `sounds\30006`–`30007.wav` |
 | Elite Woad Raider → **Hurzos de élite** | The evolution: bigger belly, thicker arms and a big ginger cat sitting on his left shoulder. 280 HP / 42 attack, 18 against buildings, same slow speed and voices | `30171`–`30174.slp` |
 | Villagers (men and women) | Say "pues yo estaba cagando" on about 1 in 5 clicks; the normal Celt voices play the rest of the time | `sounds\30001.wav` |

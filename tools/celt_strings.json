@@ -21,7 +21,11 @@
     "29029": "Crear <b>Hurzos<b> (<cost>) \\nUnidad única celta. Un monstruo sin camiseta, en pantalón corto y con HURZOS tatuado en el brazo derecho. Lentísimo, pero cuando llega no deja nada en pie: tumba soldados y edificios a puñetazos. Fuerte contra todo lo que se deje alcanzar; débil contra arqueros y caballería que le hagan correr. <i> Mejoras: ataque, armadura (herrería); mejora a Hurzos de élite (castillo).<i> \\n<hp> <attack> <armor> <piercearmor>",
     "9030": "Hurzos de élite",
     "9031": "Crear Hurzos de élite",
-    "29031": "Crear <b>Hurzos de élite<b> (<cost>) \\nUnidad única celta. El Hurzos evolucionado: más barriga, más fuerza y su gato naranja siempre al hombro. Igual de lento, pero destroza unidades y edificios a puñetazos. \\n<hp> <attack> <armor> <piercearmor>"
+    "29031": "Crear <b>Hurzos de élite<b> (<cost>) \\nUnidad única celta. El Hurzos evolucionado: más barriga, más fuerza y su gato naranja siempre al hombro. Igual de lento, pero destroza unidades y edificios a puñetazos. \\n<hp> <attack> <armor> <piercearmor>",
+    "9032": "Gaiteiro",
+    "9033": "Crear gaiteiro",
+    "9034": "Gaiteiro con reliquia",
+    "29033": "Crear <b>Gaiteiro<b> (<cost>) \\nGaiteiro gallego con monteira, faixa y su gaita. Convierte a las unidades enemigas a fuerza de muiñeiras, cura a las unidades amigas y recoge reliquias para llevarlas al monasterio. <i> Mejoras: varias (monasterio).<i> \\n<hp> <attack> <armor> <piercearmor> <range>"
   },
   "en": {
     "9019": "Percebeiros",
@@ -44,6 +48,10 @@
     "29029": "Create <b>Hurzos<b> (<cost>) \\nCeltic unique unit. A shirtless monster in shorts with HURZOS tattooed on his right arm. Painfully slow, but once he gets there nothing stays standing: he punches down soldiers and buildings alike. Strong against anything he can reach; weak against archers and cavalry that make him run. <i> Upgrades: attack, armor (Blacksmith); upgrades to Elite Hurzos (Castle).<i> \\n<hp> <attack> <armor> <piercearmor>",
     "9030": "Elite Hurzos",
     "9031": "Create Elite Hurzos",
-    "29031": "Create <b>Elite Hurzos<b> (<cost>) \\nCeltic unique unit. Hurzos evolved: bigger belly, more strength and his ginger cat always on his shoulder. Just as slow, but he smashes units and buildings with his fists. \\n<hp> <attack> <armor> <piercearmor>"
+    "29031": "Create <b>Elite Hurzos<b> (<cost>) \\nCeltic unique unit. Hurzos evolved: bigger belly, more strength and his ginger cat always on his shoulder. Just as slow, but he smashes units and buildings with his fists. \\n<hp> <attack> <armor> <piercearmor>",
+    "9032": "Gaiteiro",
+    "9033": "Create Gaiteiro",
+    "9034": "Gaiteiro with Relic",
+    "29033": "Create <b>Gaiteiro<b> (<cost>) \\nGalician bagpiper with monteira hat, red sash and his gaita. Converts enemy units by playing muiñeiras at them, heals your units and picks up relics to bring them to the Monastery. <i> Upgrades: several (Monastery).<i> \\n<hp> <attack> <armor> <piercearmor> <range>"
   }
 }

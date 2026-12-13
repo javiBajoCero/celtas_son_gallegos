@@ -12309,3 +12309,7 @@ IDS_COMM_DISCONNECTED "Desconectado" // xx check in-game; original string: 'disc
 9030 "Hurzos de élite"
 9031 "Crear Hurzos de élite"
 29031 "Crear <b>Hurzos de élite<b> (<cost>) \nUnidad única celta. El Hurzos evolucionado: más barriga, más fuerza y su gato naranja siempre al hombro. Igual de lento, pero destroza unidades y edificios a puñetazos. \n<hp> <attack> <armor> <piercearmor>"
+9032 "Gaiteiro"
+9033 "Crear gaiteiro"
+9034 "Gaiteiro con reliquia"
+29033 "Crear <b>Gaiteiro<b> (<cost>) \nGaiteiro gallego con monteira, faixa y su gaita. Convierte a las unidades enemigas a fuerza de muiñeiras, cura a las unidades amigas y recoge reliquias para llevarlas al monasterio. <i> Mejoras: varias (monasterio).<i> \n<hp> <attack> <armor> <piercearmor> <range>"
